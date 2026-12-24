@@ -1,0 +1,87 @@
+// All content of the Theme 2 online page.
+window.UNIT={
+id:'lh5-t2',book:'Language Heroes 5',name:'Theme 2',title:'Classroom Life',
+intro:'It’s Friday, ten to two. Coach Davis runs to the bus and a sheet of paper falls from his bag. There’s a picture on it! Play five games, win five stars and find out: what is in the picture?',
+heroes:[
+ {id:'noah',name:'Noah',power:'Eagle Eye',color:'#0B7FB5',game:'match',title:'Picture pairs',how:'Find the pictures and their words.',clue:'I can see only one thing in the picture. We don’t cut paper with it.'},
+ {id:'ela',name:'Ela',power:'Word Wizard',color:'#7B2D8E',game:'spell',title:'Magic letters',how:'Tap the letters and spell the words.',clue:'There aren’t any words or numbers on the paper.'},
+ {id:'leo',name:'Leo',power:'Speed Star',color:'#2A8A37',game:'clock',title:'Fast gaps',how:'Choose the missing word. You have got 60 seconds!',clue:'It isn’t for sport. We don’t play with it.'},
+ {id:'emma',name:'Emma',power:'Super Voice',color:'#D1006F',game:'order',title:'Say it right',how:'Put the words in order.',clue:'It doesn’t open a door.'},
+ {id:'sofia',name:'Sofia',power:'Star Actor',color:'#B85C00',game:'reply',title:'What’s my line?',how:'Read the scene. Choose the best answer.',clue:'There are a lot of them in the canteen.'}],
+mystery:{pics:1,q:'What is in the picture from Coach Davis’s bag?',o:[['scissors','scissors'],['ball','a ball'],['key','a key'],['spoon','a spoon']],a:'spoon',end:'bulb',
+ yes:'You’ve got it! It’s a picture of a big spoon.',more:'A spoon? What does it mean? And the light in Room 13 works now. There are five chairs in the room!',no:'Look at the clues again. What can you find in the canteen?'},
+audio:[],   // when the recordings are ready: ['audio/T2.1.mp3','Track T2.1','School subjects']
+videos:[],  // when the videos are ready: ['https://youtu.be/...','There is, there are']
+words:[['globe','Social Studies'],['laptop','IT'],['palette','Art'],['trumpet','Music'],['ball','P.E.'],['testtube','Science'],['scissors','scissors'],['glue','glue'],['ruler','a ruler'],['rubber','a rubber'],['dictionary','a dictionary'],['bookshelf','a bookshelf'],['pencil','a pencil'],['backpack','a school bag'],['calendar','a timetable'],['page','a sheet of paper'],['num55','fifty-five'],['num67','sixty-seven'],['num72','seventy-two'],['num89','eighty-nine'],['num94','ninety-four']],
+spell:[['scissors','scissors'],['glue','glue'],['ruler','ruler'],['rubber','rubber'],['dictionary','dictionary'],['bookshelf','bookshelf'],['testtube','Science'],['trumpet','Music'],['pencil','pencil'],['calendar','timetable'],['num55','fifty-five'],['num89','eighty-nine']],
+speed:[['There ___ a map on the wall.','is','are','do'],['There ___ twenty desks.','are','is','does'],['There aren’t ___ plants.','any','a','an'],['Is there ___ clock?','a','any','are'],['Are there any posters? Yes, there ___.','are','is','do'],['Is there a computer? No, there ___.','isn’t','aren’t','doesn’t'],['How ___ books are there?','many','any','some'],['What time ___ the lesson start?','does','do','is'],['What time ___ they have lunch?','do','does','are'],['Sofia ___ like quizzes.','doesn’t','don’t','isn’t'],['We ___ have Art today.','don’t','doesn’t','aren’t'],['Where is Leo? I can’t see ___.','him','he','her'],['That’s Ms Johnson. Ask ___!','her','she','him'],['These are my books. Don’t touch ___!','them','they','it'],['I’m lost. Can you help ___?','me','I','my'],['We love Music. Mr Reed teaches ___.','us','we','our'],['We have IT ___ Thursday.','on','at','because'],['School starts ___ half past eight.','at','on','any'],['I like Art ___ it’s fun.','because','but','at'],['___ Ela like Maths?','Does','Do','Is']],
+order:['What time does the film start?','There are sixty-five books here.','Is there a clock in your classroom?','There aren’t any posters on the wall.','Leo doesn’t like singing.','How many desks are there?','Can you give me a hand?','We don’t have Art on Fridays.','I like Mondays because we have Music.','Do they have a quiz today?'],
+reply:[
+ ['sofia','I don’t feel all right.',['Sit down and drink some water.','I’d love to!','At ten to two.']],
+ ['leo','Can you give me a hand?',['Of course!','It’s a hand.','No, there isn’t.']],
+ ['emma','What time is the match?',['At half past three.','On the sports field.','Yes, it is.']],
+ ['johnson','Is there a dictionary on the bookshelf?',['Yes, there is.','Yes, there are.','Yes, it does.']],
+ ['noah','I can’t find my rubber.',['You can use my rubber.','You mustn’t find it.','It’s a quarter past nine.']],
+ ['ela','Do you want to join our study group?',['Yes, I’d love to!','Yes, there are.','Sixty-two.']],
+ ['davis','How many balls are there in the gym?',['There are fifteen.','They’re Leo’s.','At one o’clock.']],
+ ['green','What’s your favourite subject?',['Science. I love experiments!','On Wednesday.','In the lab.']],
+ ['baker','Is this your umbrella?',['Yes, it is. Thank you!','Yes, there is.','Yes, I do.']],
+ ['emma','Why do you like Fridays?',['Because we have P.E.','At twenty past nine.','No, I don’t.']]],
+test:[
+{name:'Rising Hero',q:[
+ {pic:'scissors',q:'What are these?',o:['rulers','scissors','rubbers'],a:1},
+ {pic:'num72',q:'What number is it?',o:['twenty-seven','sixty-two','seventy-two'],a:2},
+ {q:'We paint and draw in ___.',o:['Art','Maths','IT'],a:0},
+ {clock:[8,30],q:'What time is it?',o:['half past nine','half past eight','eight o’clock'],a:1},
+ {q:'There ___ three posters on the wall.',o:['is','am','are'],a:2},
+ {q:'The day after Tuesday is ___.',o:['Wednesday','Thursday','Monday'],a:0},
+ {q:'We look up new words in a ___.',o:['ruler','dictionary','board marker'],a:1},
+ {q:'A: “Is there a clock?”  B: “Yes, ___.”',o:['it does','there are','there is'],a:2},
+ {q:'This is Tom. Can you help ___?',o:['him','he','them'],a:0},
+ {q:'A: “I can’t carry these books.”  B: “___”',o:['At ten to two.','Let me give you a hand.','I like books.'],a:1}]},
+{name:'Super Hero',q:[
+ {q:'A: “___ does the library close?”  B: “At half past five.”',o:['How many','Who','What time'],a:2},
+ {q:'The light ___ work. The room is dark.',o:['doesn’t','don’t','isn’t'],a:0},
+ {q:'There aren’t ___ computers in our classroom.',o:['a','any','an'],a:1},
+ {q:'A: “How many students are there?”  B: “___”',o:['Yes, there are.','There is a student.','There are thirty-two.'],a:2},
+ {q:'My sister is at home. I can call ___.',o:['her','she','him'],a:0},
+ {q:'“Seventy, eighty, ninety, ___.” What is next?',o:['nineteen','a hundred','sixty'],a:1},
+ {q:'I like Mondays ___ we have Music.',o:['but','at','because'],a:2},
+ {q:'We learn about people, maps and history in ___.',o:['Social Studies','Maths','P.E.'],a:0},
+ {q:'A: “Do they eat lunch at school?”  B: “___ They go home.”',o:['No, they aren’t.','No, they don’t.','No, there aren’t.'],a:1},
+ {q:'A: “I’m not ready for the quiz.”  B: “___”',o:['Lunch is at twelve.','It’s on the wall.','Let’s study together!'],a:2}]},
+{name:'Language Hero',q:[
+ {text:'Max lives on a small island. There are only nine students in his school. He goes to school by boat! School starts at nine o’clock and finishes at a quarter past two. Max doesn’t like winter because the sea is cold and dark.',q:'How does Max go to school?',o:['by bike','by boat','by bus'],a:1},
+ {text:'Max lives on a small island. There are only nine students in his school. He goes to school by boat! School starts at nine o’clock and finishes at a quarter past two. Max doesn’t like winter because the sea is cold and dark.',q:'Which sentence is true?',o:['Max’s school is big.','School finishes at two o’clock.','Max doesn’t like winter.'],a:2},
+ {q:'Which question is correct?',o:['What time does the bus leave?','What time do the bus leaves?','What time does the bus leaves?'],a:0},
+ {q:'A: “Are there any scissors in the box?”  B: “___, but there is some glue.”',o:['Yes, there are','No, there aren’t','No, they don’t'],a:1},
+ {q:'The film starts at ten to seven. What time is it?',o:['7:10','6:10','6:50'],a:2},
+ {q:'Mia and I are new here. Can you help ___, please?',o:['us','them','we'],a:0},
+ {q:'Your friend says, “I don’t feel all right.” What do you ask?',o:['How many are there?','What’s the matter?','What time is it?'],a:1},
+ {q:'There are twenty-eight students and thirty chairs. Which sentence is true?',o:['There aren’t any chairs.','There are ten empty chairs.','There are two empty chairs.'],a:2},
+ {q:'Ela ___ stories every day, but she doesn’t like drawing.',o:['writes','write','writing'],a:0},
+ {q:'Which one is NOT a school subject?',o:['Science','Sunday','Religion and Morals'],a:1}]}],
+write:[
+{name:'Rising Hero',q:[
+ {pic:'ruler',q:'What is this? Write the word.',a:['a ruler','ruler','it’s a ruler','it is a ruler']},
+ {pic:'num94',q:'Write the number in words.',a:['ninety-four','ninety four']},
+ {clock:[10,15],q:'What time is it?',a:['a quarter past ten','quarter past ten','it’s a quarter past ten','it’s quarter past ten','it is a quarter past ten','it is quarter past ten','ten fifteen']},
+ {q:'Write is or are: There ______ five chairs in the room.',a:['are','there are five chairs in the room']},
+ {q:'Complete with him, her or them: Where are my keys? I can’t find ______.',a:['them','i can’t find them']},
+ {q:'Write about you: What is your favourite school subject?',free:'My favourite subject is Science.'}]},
+{name:'Super Hero',q:[
+ {q:'Put in order: many / there / how / are / books',a:['how many books are there']},
+ {q:'Put in order: does / time / start / what / it',a:['what time does it start']},
+ {q:'Write the negative: Leo likes quizzes.',a:['Leo doesn’t like quizzes','Leo does not like quizzes','he doesn’t like quizzes']},
+ {q:'Write the question: There is a map on the wall.',a:['is there a map on the wall']},
+ {q:'Your bag is very heavy. You need help. What do you ask?',a:['can you give me a hand','can you help me','can you give me a hand please','can you help me please','please can you help me']},
+ {q:'Write about you: What is your favourite day? Why?',free:'My favourite day is Friday because we have P.E.'}]},
+{name:'Language Hero',q:[
+ {q:'Write the question. — “______?”  — “I get up at seven o’clock.”',a:['what time do you get up','when do you get up']},
+ {q:'Write the short answer. — “Are there any posters?”  — “No, ______.”',a:['there aren’t','no, there aren’t','there are not','no, there are not']},
+ {q:'Complete: Sofia ______ to school on Sundays. (not / go)',a:['doesn’t go','does not go','sofia doesn’t go to school on sundays','sofia does not go to school on sundays']},
+ {q:'Write the question: Emma / have / Music today / ?',a:['does emma have music today']},
+ {q:'Write two sentences about your classroom. Use There is and There aren’t.',free:'There is a smart board on the wall. There aren’t any computers.'},
+ {q:'Write three sentences about your school day. Write times and use because.',free:'I get up at seven o’clock. My school starts at half past eight. I love Wednesdays because we have Art.'}]}],
+sheets:[['LH5-Theme2-Test1.pdf','Rising Hero','Classroom objects, days, numbers and times'],['LH5-Theme2-Test2.pdf','Super Hero','Timetables, questions and reading'],['LH5-Theme2-Test3.pdf','Language Hero','Longer texts and your own sentences']]
+};
