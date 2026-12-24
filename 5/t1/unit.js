@@ -14,6 +14,37 @@ mystery:{pics:1,q:'Where is the lost student from?',o:[['flag-ca','Canada'],['fl
 audio:[],   // when the recordings are ready: ['audio/T1.1.mp3','Track T1.1','School clubs']
 videos:[],  // when the videos are ready: ['https://youtu.be/...','To be, a / an / the']
 words:[['chess','Chess Club'],['palette','Art Club'],['clapper','Film Club'],['herb','Environment Club'],['robot','Technology Club'],['masks','Drama Club'],['guitar','Music Club'],['microscope','Science Club'],['key','an old key'],['flag-tr','Türkiye'],['flag-gb','the UK'],['flag-jp','Japan'],['flag-br','Brazil'],['flag-ca','Canada'],['flag-az','Azerbaijan'],['flag-it','Italy'],['shh','Be quiet!'],['nophone','No phones!']],
+race:1,
+talk:{ // Listen & speak; see r1/unit.js for the rules
+listen:[
+ {who:'sofia-1',say:'I love acting! I’m in the Drama Club.',q:'Which club is Sofia in?',o:[['masks'],['guitar'],['chess']]},
+ {who:'green',say:'Welcome to our club! Put on your goggles, please. You mustn’t eat in the lab.',q:'Which club is it?',o:[['microscope'],['palette'],['clapper']]},
+ {who:'noah-1',say:'This is Pedro. He isn’t from Italy. He’s from Brazil.',q:'Where is Pedro from?',o:[['flag-br'],['flag-it'],['flag-ca']]},
+ {who:'emma-2',say:'I don’t like playing chess, but I like playing the guitar.',q:'What does Emma like?',o:[['guitar'],['chess'],['clapper']]},
+ {who:'johnson',say:'Can you put your phone in your bag, please? You can’t use it in class.',q:'What can’t we use in class?',o:[['phone'],['calculator'],['laptop']]},
+ {who:'davis',say:'Stop, please! You mustn’t run in the corridor!',q:'What is the rule?',t:['Don’t run!','Don’t shout!','Don’t eat!']},
+ {who:'ela-9',say:'Excuse me! Where is the canteen?',q:'What is the best answer?',t:['It’s next to the gym.','It’s at one o’clock.','She’s the cook.']},
+ {who:'leo-1',say:'My friend’s name is Marta. M, A, R, T, A.',q:'How do you spell the name?',t:['M – A – R – T – A','M – A – T – R – A','M – E – R – T – A']}],
+read:{title:'Sofia and the Drama Club',img:'sofia-2',
+ s:['This is Sofia, and she’s from Mexico.','She’s in the Drama Club.','The club is in the school hall.','Sofia likes acting, and she likes wearing funny costumes.','There are some rules in the club.','You mustn’t eat in the hall, and you can’t use your phone.','Who is the best actor in the club?','Sofia says, “All of us!”'],
+ q:[{q:'Where is Sofia from?',o:['Mexico','Spain','Brazil'],a:0},
+  {q:'Where is the Drama Club?',o:['in the gym','in the hall','in the canteen'],a:1},
+  {q:'What does Sofia like?',o:['taking photos','cleaning the hall','wearing costumes'],a:2},
+  {q:'Which one is a rule in the club?',o:['You mustn’t eat in the hall.','You must use your phone.','You can’t wear costumes.'],a:0},
+  {q:'Who are the best actors in the club? What does Sofia say?',o:['only the teachers','all the students in the club','the students from Mexico'],a:1}]},
+gap:[
+ {pic:'chess',q:'Do you like playing ___?',a:['chess']},
+ {pic:'palette',q:'We paint pictures in the ___ Club.',a:['Art']},
+ {pic:'guitar',q:'I like music. I can play the ___.',a:['guitar']},
+ {pic:'key',q:'Mr Baker opens the door with a ___.',a:['key']},
+ {pic:'flag-ca',q:'Our new student is from ___.',a:['Canada']},
+ {pic:'robot',q:'There’s a small ___ in the Technology Club.',a:['robot']}],
+chat:[
+ {who:'ela-1',say:'Nice to meet you! Where are you from?',m:'I’m from …',x:'I’m from Türkiye. Nice to meet you, too!'},
+ {who:'leo-9',say:'Which club do you like?',m:'I like the … Club.',x:'I like the Film Club.'},
+ {who:'sofia-9',say:'What do you like doing after school?',m:'I like …',x:'I like playing football and drawing.'},
+ {who:'emma-1',say:'Who is your favourite teacher?',m:'My favourite teacher is …',x:'My favourite teacher is our Music teacher.'},
+ {who:'noah-7',say:'Can you tell me a rule in your school?',m:'You mustn’t …',x:'You mustn’t run in the corridor.'}]},
 spell:[['chess','chess'],['guitar','guitar'],['robot','robot'],['key','key'],['masks','drama'],['microscope','science'],['flag-jp','Japan'],['flag-br','Brazil'],['flag-ca','Canada'],['flag-it','Italy']],
 speed:[['___ is that girl? — She’s Aiko.','Who','What','Where'],['___ is the canteen? — It’s next to the gym.','Where','Who','What'],['___ is in your bag? — A book and a ball.','What','Where','Who'],['___ are you from? — I’m from Spain.','Where','Who','What'],['___ is your name? — I’m Tom.','What','Where','Who'],['___ is your coach? — Coach Davis.','Who','What','Where'],['It’s ___ interesting club.','an','a','are'],['Noah has got ___ camera.','a','an','is'],['She has got ___ orange bag.','an','a','am'],['There is a cat here. ___ cat is black.','The','A','An'],['I ___ in the Film Club.','am','is','are'],['Pedro ___ from Brazil.','is','are','am'],['We ___ a very good team.','are','is','am'],['My friends ___ late.','aren’t','isn’t','am not'],['Leo ___ in the library.','isn’t','aren’t','am not'],['You ___ run in the corridor.','mustn’t','aren’t','isn’t'],['Do you like ___?','drawing','draw','draws'],['___ touch the old door!','Don’t','Doesn’t','Isn’t'],['Does Ela like ___?','dancing','dances','dance'],['Can I ___ the club?','join','joins','joining']],
 order:['Where are you from?','I’m a new student here.','You mustn’t run in the corridor.','Do you like playing chess?','Don’t use your phone in class!','Who is your favourite teacher?','She isn’t in the Drama Club.','We can’t eat in the lab.','Does he like taking photos?','The canteen is next to the hall.'],

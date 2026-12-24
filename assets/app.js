@@ -46,7 +46,7 @@ function home(){color('#7B2D8E');app.innerHTML=`<div class="hero"><div><div clas
  <nav class="menu">${[['games','game','Games',`${S.clues.length} of 5 stars`,'#B85C00'],...(U.talk?[['talk','mic','Listen & speak','4 activities','#A0308F']]:[]),['test','trophy','Online test','30 questions, 3 levels','#0B7FB5'],['write','memo','Exam practice','Type your answers','#D1006F'],['worksheets','page','Worksheets','PDFs to print','#2A8A37'],...(U.audio.length?[['listen','headphones','Listening',`${U.audio.length} tracks`,'#7B2D8E']]:[]),...(U.videos.length?[['videos','projector','Videos',`${U.videos.length} videos`,'#C4122F']]:[])].map(([h,p,t,s,c])=>`<a href="#${h}" style="background:${c}">${pic(p,'')}${t}<small>${s}</small></a>`).join('')}</nav></main>`}
 
 function games(){color('#7B2D8E');const all=S.clues.length>4;
- app.innerHTML=`<main>${bar('home','Hero games','Win each game. Get a star and a clue!')}<div class="games">${U.race?`<a href="#race" class="two" style="--c:#C4122F"><span class="pair">${face('emma-9','')}${face('leo-9','')}</span><div><h3>Hero Race</h3><small>For two players on one screen</small></div>${pic('trophy','')}</a>`:''}${U.heroes.map(h=>`<a href="#${h.game}" style="--c:${h.color}">${face(h.face||h.id,'')}<div><h3>${h.title}</h3><small>${h.name} · ${h.power}</small></div>${pic('star',S.clues.includes(h.id)?'':'lock')}</a>`).join('')}
+ app.innerHTML=`<main>${bar('home','Hero games','Win each game. Get a star and a clue!')}<div class="games">${U.race?`<a href="#race" class="two" style="--c:#C4122F"><span class="pair">${face(vary(HERO[UN%5],3),'')}${face(vary(HERO[(UN+2)%5],1),'')}</span><div><h3>Hero Race</h3><small>For two players on one screen</small></div>${pic('trophy','')}</a>`:''}${U.heroes.map(h=>`<a href="#${h.game}" style="--c:${h.color}">${face(h.face||h.id,'')}<div><h3>${h.title}</h3><small>${h.name} · ${h.power}</small></div>${pic('star',S.clues.includes(h.id)?'':'lock')}</a>`).join('')}
  <a href="#mystery" style="--c:#1b2a6b">${pic('camera','')}<div><h3>The big mystery</h3><small>${all?'You’ve got five stars. Solve it!':`${S.clues.length} of 5 stars`}</small></div>${pic('trophy',S.solved?'':'lock')}</a></div></main>`}
 
 function mystery(){color('#1b2a6b');const got=U.heroes.filter(h=>S.clues.includes(h.id)),all=got.length==U.heroes.length;
@@ -87,12 +87,14 @@ function quiz(g,qs,done){let i=0,score=0;const show=()=>{const q=qs[i];g.innerHT
 
 // Listen & speak
 let mic=null;const stopMic=()=>{const m=mic;mic=null;try{m&&m()}catch{}};
+// other faces in every unit, never the same picture on two units' menus
+const UN=['r1','r2','t1','t2','t3','t4','t5','t6','t7','t8'].indexOf(U.id.slice(4)),vary=(h,i)=>h+'-'+[7,1,9,2,8][(i+UN+(UN>4?2:0))%5];
 const uid=()=>U.id.slice(4),ear=(t='Listen')=>`<button class="ear" id="ear">${pic('speaker','')}<span>${t}</span></button>`;
 const TALK={
-1:['Listen and choose','Listen to the heroes. Tap the right answer.','emma-7',()=>tl()],
-2:['Listen and read','Listen, read and answer the questions.','leo-7',()=>tr()],
-3:['Say the missing word','Look at the picture and say the word.','sofia-1',()=>tg()],
-4:['Talk to the heroes','Answer the heroes and hear your voice.','noah-2',()=>tc()]};
+1:['Listen and choose','Listen to the heroes. Tap the right answer.',vary(HERO[(0+UN)%5],0),()=>tl()],
+2:['Listen and read','Listen, read and answer the questions.',vary(HERO[(1+UN)%5],2),()=>tr()],
+3:['Say the missing word','Look at the picture and say the word.',vary(HERO[(2+UN)%5],4),()=>tg()],
+4:['Talk to the heroes','Answer the heroes and hear your voice.',vary(HERO[(3+UN)%5],6),()=>tc()]};
 const TC=['#0B7FB5','#2A8A37','#B85C00','#D1006F'];
 function talks(){color('#A0308F');app.innerHTML=`<main>${bar('home','Listen & speak','Use your ears and your voice!')}<div class="games">${Object.entries(TALK).map(([i,[t,s,f]])=>`<a href="#talk-${i}" style="--c:${TC[i-1]}">${face(f,'')}<div><h3>${t}</h3><small>${s}</small></div>${pic('star',S['talk'+i]?'':'lock')}</a>`).join('')}</div></main>`}
 const stage=i=>{hero='';color(TC[i-1]);const[t,s,f]=TALK[i];app.innerHTML=`<main>${bar('talk',t,s,face(f,''))}<div class="panel" id="g"></div></main>`;return $('#g')};

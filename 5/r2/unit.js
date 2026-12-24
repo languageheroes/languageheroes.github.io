@@ -14,6 +14,37 @@ mystery:{pics:1,q:'What animal is in the bag?',o:[['octopus','an octopus'],['dol
 audio:[],   // when the recordings are ready: ['audio/R2.1.mp3','Track R2.1','Where are they?']
 videos:[],  // when the videos are ready: ['https://youtu.be/...','Past simple']
 words:[['farmer','a farmer'],['doctor','a doctor'],['singer','a singer'],['police','a police officer'],['teacher','a teacher'],['firefighter','a firefighter'],['chef','a chef'],['octopus','an octopus'],['crab','a crab'],['dolphin','a dolphin'],['turtle','a sea turtle'],['jellyfish','a jellyfish'],['starfish','a starfish'],['broccoli','broccoli'],['chips','chips'],['chocolate','chocolate'],['egg','an egg'],['salad','green salad'],['burger','a hamburger'],['sweets','sweets'],['grapes','grapes'],['museum','a museum']],
+race:1,
+talk:{ // Listen & speak; see r1/unit.js for the rules
+listen:[
+ {who:'emma-9',say:'Look! There’s a dolphin next to the boat!',q:'What can Emma see?',o:[['dolphin'],['crab'],['octopus']]},
+ {who:'noah-9',say:'We went to the museum yesterday. I saw a very old camera there!',q:'Where did Noah go yesterday?',o:[['museum'],['beach'],['stadium']]},
+ {who:'ela-1',say:'I went to the market on Saturday. I bought some grapes, but I didn’t buy any sweets.',q:'What did Ela buy?',o:[['grapes'],['sweets'],['chips']]},
+ {who:'leo-6',say:'I’m so tired! I went to bed at half past ten.',q:'What time did Leo go to bed?',c:[[22,30],[21,30],[22,0]]},
+ {who:'sofia-1',say:'My cousin doesn’t want to be a singer. He loves cooking. He wants to be a chef.',q:'What does Sofia’s cousin want to be?',o:[['chef'],['singer'],['firefighter']]},
+ {who:'davis',say:'There’s a red flag on the beach today. You mustn’t swim!',q:'What is the rule today?',t:['Don’t swim!','Don’t run!','Don’t play!']},
+ {who:'noah-5',say:'I ate six hamburgers, and now I don’t feel well.',q:'What is good advice for Noah?',t:['You shouldn’t eat so much.','You should eat some chips.','You should buy a hamburger.']},
+ {who:'emma-1',say:'First, we played volleyball. After that, we swam. Finally, we ate ice cream.',q:'What did they do first?',t:['They played volleyball.','They swam.','They ate ice cream.']}],
+read:{title:'Emma’s day at the beach',img:'emma-9',
+ s:['Last Sunday, Emma went to the beach with her dad.','The weather was hot and sunny, so she had a big sun hat.','First, she found a starfish on the sand.','It was the smallest starfish on the beach!','Then, her dad bought two big ice creams.','Emma wanted to swim, but there was a red flag.','She didn’t swim, but she sang songs with her dad.','It was the best day of the week!'],
+ q:[{q:'Where did Emma go last Sunday?',o:['to the beach','to the zoo','to the museum'],a:0},
+  {q:'What did she find?',o:['a crab','a starfish','a hat'],a:1},
+  {q:'What did her dad buy?',o:['a sun hat','some sweets','ice cream'],a:2},
+  {q:'Why didn’t Emma swim?',o:['There was a red flag.','The weather was cold.','She was tired.'],a:0},
+  {q:'What did Emma do with her dad?',o:['They swam in the sea.','They sang songs.','They played volleyball.'],a:1}]},
+gap:[
+ {pic:'crab',q:'Look at this animal on the sand! It’s a ___.',a:['crab']},
+ {pic:'chef',q:'He cooks in a restaurant. He’s a ___.',a:['chef','cook']},
+ {pic:'museum',q:'You can see very old things in a ___.',a:['museum']},
+ {pic:'broccoli',q:'You should eat more vegetables. Try some ___!',a:['broccoli']},
+ {pic:'octopus',q:'This animal has got eight arms. It’s an ___.',a:['octopus']},
+ {pic:'firefighter',q:'Look, a fire! The ___ can help us.',a:['firefighter','fire fighter']}],
+chat:[
+ {who:'sofia-2',say:'Where did you go last weekend?',m:'I went to …',x:'I went to the park with my family.'},
+ {who:'leo-9',say:'What did you eat yesterday?',m:'I ate …',x:'I ate soup and a green salad.'},
+ {who:'ela-9',say:'What do you want to be?',m:'I want to be …',x:'I want to be a vet.'},
+ {who:'emma-2',say:'What is your favourite sea animal? Why?',m:'My favourite sea animal is …, because …',x:'My favourite sea animal is the dolphin, because it’s clever.'},
+ {who:'noah-6',say:'I’m very tired today. What should I do?',m:'You should …',x:'You should go to bed early.'}]},
 spell:[['farmer','farmer'],['doctor','doctor'],['singer','singer'],['teacher','teacher'],['chef','chef'],['crab','crab'],['octopus','octopus'],['dolphin','dolphin'],['starfish','starfish'],['broccoli','broccoli'],['museum','museum'],['grapes','grapes']],
 speed:[['go','went','goed','gone'],['see','saw','seed','seen'],['buy','bought','buyed','brought'],['eat','ate','eated','eat'],['have','had','haved','has'],['take','took','taked','taken'],['find','found','finded','find'],['swim','swam','swimmed','swims'],['get','got','getted','gets'],['do','did','doed','does'],['run','ran','runned','runs'],['sing','sang','singed','sings'],['visit','visited','visitted','visit'],['stop','stopped','stoped','stops'],['carry','carried','carryed','carries'],['like','liked','likeed','likes'],['play','played','plaid','plays'],['cook','cooked','cookied','cooks']],
 order:['What did you do yesterday?','We visited the market on Saturday.','Did you see a crab?','I didn’t eat any sweets.','You should drink more water.','You mustn’t swim here today.','We must keep the sea clean!','Noah is the tallest boy here.','She wants to be a vet.','It was the best day ever!'],
