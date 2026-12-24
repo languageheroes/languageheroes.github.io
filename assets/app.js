@@ -1,6 +1,8 @@
 // Language Heroes online page: games, test, writing and worksheets for one unit (window.UNIT).
 {const U=UNIT,A=window.ASSETS||'../../assets/',$=s=>document.querySelector(s),app=$('#app');
-const pic=(n,c='pic')=>`<img class="${c}" src="${A}pics/${n}.svg" alt="">`,face=(n,c='face')=>`<img class="${c}" src="${A}img/${n}.webp" alt="">`;
+const pic=(n,c='pic')=>`<img class="${c}" src="${A}pics/${n}.svg" alt="">`,MOODS='ela-1 ela-2 ela-3 ela-4 ela-5 ela-6 ela-7 ela-8 ela-9 emma-1 emma-2 emma-3 emma-5 emma-6 emma-7 emma-8 emma-9 emma-age5 leo-1 leo-2 leo-3 leo-4 leo-5 leo-6 leo-7 leo-8 leo-9 leo-age5 noah-1 noah-2 noah-3 noah-4 noah-5 noah-6 noah-7 noah-8 noah-9 sofia-1 sofia-2 sofia-3 sofia-5 sofia-6 sofia-7 sofia-8 sofia-9 sofia-age5',
+// emma-5 = Emma, cell 5 of her nine faces (1 happy, 2 laughing, 3 shocked, 4 worried, 5 sad, 6 tired, 7 thinking, 8 proud, 9 excited); without a picture: the nearest one, then the portrait
+ mood=n=>{const[p,k]=n.split('-'),has=x=>MOODS.split(' ').includes(x);return!k||has(n)?n:has(p+'-5')&&k==4?p+'-5':p},face=(n,c='face')=>`<img class="${c}" src="${A}img/${mood(n)}.webp" alt="">`;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const mix=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 let S={clues:[]};try{S={...S,...JSON.parse(localStorage[U.id]||'{}')}}catch{}
@@ -20,7 +22,7 @@ function home(){color('#7B2D8E');app.innerHTML=`<div class="hero"><div><div clas
  <nav class="menu">${[['games','game','Games',`${S.clues.length} of 5 stars`,'#B85C00'],['test','trophy','Online test','30 questions, 3 levels','#0B7FB5'],['write','memo','Exam practice','Type your answers','#D1006F'],['worksheets','page','Worksheets','PDFs to print','#2A8A37'],...(U.audio.length?[['listen','headphones','Listening',`${U.audio.length} tracks`,'#7B2D8E']]:[]),...(U.videos.length?[['videos','projector','Videos',`${U.videos.length} videos`,'#C4122F']]:[])].map(([h,p,t,s,c])=>`<a href="#${h}" style="background:${c}">${pic(p,'')}${t}<small>${s}</small></a>`).join('')}</nav></main>`}
 
 function games(){color('#7B2D8E');const all=S.clues.length>4;
- app.innerHTML=`<main>${bar('home','Hero games','Win each game. Get a star and a clue!')}<div class="games">${U.heroes.map(h=>`<a href="#${h.game}" style="--c:${h.color}">${face(h.id,'')}<div><h3>${h.title}</h3><small>${h.name} · ${h.power}</small></div>${pic('star',S.clues.includes(h.id)?'':'lock')}</a>`).join('')}
+ app.innerHTML=`<main>${bar('home','Hero games','Win each game. Get a star and a clue!')}<div class="games">${U.heroes.map(h=>`<a href="#${h.game}" style="--c:${h.color}">${face(h.face||h.id,'')}<div><h3>${h.title}</h3><small>${h.name} · ${h.power}</small></div>${pic('star',S.clues.includes(h.id)?'':'lock')}</a>`).join('')}
  <a href="#mystery" style="--c:#1b2a6b">${pic('camera','')}<div><h3>The big mystery</h3><small>${all?'You’ve got five stars. Solve it!':`${S.clues.length} of 5 stars`}</small></div>${pic('trophy',S.solved?'':'lock')}</a></div></main>`}
 
 function mystery(){color('#1b2a6b');const got=U.heroes.filter(h=>S.clues.includes(h.id)),all=got.length==U.heroes.length;
@@ -29,10 +31,10 @@ function mystery(){color('#1b2a6b');const got=U.heroes.filter(h=>S.clues.include
   S.solved=1;save();party();$('main').innerHTML=`<div class="panel end" style="margin-top:20px">${U.mystery.pics?pic(U.mystery.a):face(U.mystery.a)}<p class="big">Mystery solved!</p><p class="ask">${U.mystery.yes}</p>${pic(U.mystery.end||'star','')}<p class="clue">${U.mystery.more}</p><div class="row"><a class="btn" href="#home">Home</a><a class="btn alt" href="#test">Online test</a></div></div>`;scrollTo(0,0)})}
 
 const H=g=>U.heroes.find(h=>h.game==g);
-function frame(h){color(h.color);app.innerHTML=`<main>${bar('games',h.title,h.how,face(h.id,''))}<div class="panel" id="g"></div></main>`;return $('#g')}
+function frame(h){color(h.color);app.innerHTML=`<main>${bar('games',h.title,h.how,face(h.face||h.id,''))}<div class="panel" id="g"></div></main>`;return $('#g')}
 const party=()=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const d=document.createElement('div');d.className='party';d.innerHTML=[...Array(36)].map((_,i)=>`<i style="left:${Math.random()*100}%;background:${['#FFD400','#E6007E','#0B7FB5','#3BA648','#7B2D8E'][i%5]};animation-delay:${Math.random()*.6}s"></i>`).join('');document.body.append(d);setTimeout(()=>d.remove(),3400)};
 function finish(h,win,text){if(win)party();view++;clearInterval(timer);if(win&&!S.clues.includes(h.id)){S.clues.push(h.id);save()}
- $('#g').innerHTML=`<div class="end"><div class="win${win?' jump':''}">${face(h.id,'')}${win?pic('star',''):''}</div><p class="big">${win?'You’ve got a star!':'Good try!'}</p><p>${text}</p>${win?`<p class="clue">${h.clue}</p>`:''}<div class="row"><button id="again" class="${win?'alt':''}">Play again</button>${win?`<a class="btn" href="#${S.clues.length>4?'mystery':'games'}">${S.clues.length>4?'Solve the mystery':'Next game'}</a>`:''}</div></div>`;$('#again').onclick=route}
+ $('#g').innerHTML=`<div class="end"><div class="win${win?' jump':''}">${face(h.id+(win?'-2':'-7'),'')}${win?pic('star',''):''}</div><p class="big">${win?'You’ve got a star!':'Good try!'}</p><p>${text}</p>${win?`<p class="clue">${h.clue}</p>`:''}<div class="row"><button id="again" class="${win?'alt':''}">Play again</button>${win?`<a class="btn" href="#${S.clues.length>4?'mystery':'games'}">${S.clues.length>4?'Solve the mystery':'Next game'}</a>`:''}</div></div>`;$('#again').onclick=route}
 
 const G={
 match(h,g){const set=mix(U.words).slice(0,6);const cards=mix(set.flatMap(([p,w])=>[{k:p,x:pic(p,''),n:'picture'},{k:p,x:w,n:w}]));let open=[],left=6,moves=0;
