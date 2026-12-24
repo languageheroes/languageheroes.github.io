@@ -112,7 +112,7 @@ write:[
  {q:'Write the question. — “______?”  — “I bought some apples.” (buy)',a:['what did you buy']},
  {q:'Write the short answer. — “Did you swim yesterday?”  — “No, ______.”',a:['i didn’t','no, i didn’t','i did not','no, i did not']},
  {q:'Complete: This is ______ house in the street. (beautiful)',a:['the most beautiful','this is the most beautiful house in the street']},
- {q:'Write a rule: we / must / the sea / clean / keep',a:['we must keep the sea clean']},
+ {q:'Write a rule: the sea / must / keep / we / clean',a:['we must keep the sea clean']},
  {q:'Your friend has got a test tomorrow. Write two sentences with should and shouldn’t.',free:'You should study today. You shouldn’t go to bed late.'},
  {q:'Write three sentences about a day at the seaside or in a park. Use the past simple.',free:'Last summer, I went to the seaside with my family. We swam and ate ice cream. It was the best day!'}]}],
 sheets:[['LH5-Revision2-Test1.pdf','Rising Hero','Pictures, sea animals and easy verbs'],['LH5-Revision2-Test2.pdf','Super Hero','Questions, rules and reading'],['LH5-Revision2-Test3.pdf','Language Hero','Longer texts and your own sentences']]
