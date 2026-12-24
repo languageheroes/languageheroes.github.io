@@ -85,8 +85,8 @@ test:[
  {q:'Which is a classroom instruction?',o:['I like word games.','It was sunny.','Write this down, please!'],a:2},
  {q:'Leo gets up at 07:00. He has breakfast at 07:30. What does he do first?',o:['He gets up.','He has breakfast.','He goes to bed.'],a:0}]},
 {name:'Language Hero',q:[
- {text:'Mrs Green is our Science teacher. She has got light-brown hair and round glasses. She arrives at school at eight o’clock. She likes wearing hoodies and trainers because they are comfortable. She dislikes wearing dresses.',q:'What does Mrs Green like wearing?',o:['dresses','hoodies and trainers','coats and boots'],a:1},
- {text:'Mrs Green is our Science teacher. She has got light-brown hair and round glasses. She arrives at school at eight o’clock. She likes wearing hoodies and trainers because they are comfortable. She dislikes wearing dresses.',q:'Which question can we answer?',o:['What time does she get up?','What is her favourite season?','What time does she arrive at school?'],a:2},
+ {text:'Mrs Green is our Science teacher. She has got light brown hair and round glasses. She arrives at school at eight o’clock. She likes wearing hoodies and trainers because they are comfortable. She dislikes wearing dresses.',q:'What does Mrs Green like wearing?',o:['dresses','hoodies and trainers','coats and boots'],a:1},
+ {text:'Mrs Green is our Science teacher. She has got light brown hair and round glasses. She arrives at school at eight o’clock. She likes wearing hoodies and trainers because they are comfortable. She dislikes wearing dresses.',q:'Which question can we answer?',o:['What time does she get up?','What is her favourite season?','What time does she arrive at school?'],a:2},
  {q:'A: “What’s the new teacher like?”  B: “___”',o:['He’s calm and kind.','He’s tall and thin.','He likes tea.'],a:0},
  {q:'The film starts at three o’clock. It’s a quarter to three. How many minutes have we got?',o:['5','15','45'],a:1},
  {q:'When my dad was ten, he ___ a big box of comics.',o:['was','could','had'],a:2},
