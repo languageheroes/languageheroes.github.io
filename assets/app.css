@@ -83,3 +83,5 @@ input,textarea{font:400 18px Poppins;width:100%;padding:12px 14px;border:3px sol
 .turns .p0,.sq3 .p0,.sqp.p0{--c:#0B6A98}.turns .p1,.sq3 .p1,.sqp.p1{--c:#B85C00}.turns b{color:var(--c)}.sqp{border-color:var(--c)}.sqp .ask{text-align:center}
 .sq3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:min(420px,max(230px,100vh - 350px));margin:auto}.sq3 button{aspect-ratio:1;padding:0;font-size:38px;background:#E9F8FE;color:#1b2a6b;border:4px solid #7fc4e4;overflow:hidden;min-height:0}.sq3 .own{border-color:var(--c);background:#fff}.sq3 img{width:100%;height:100%;object-fit:cover;object-view-box:inset(5% 15% 25% 15%)}.sq3 .won{animation:hop .4s 3;border-color:#FFD400;box-shadow:0 0 0 5px #FFD400}
 .podium.draw div+div img:first-child{width:150px;height:150px;border-color:#FFD400}
+[data-photo]{mix-blend-mode:multiply}.pic[data-photo]{border-radius:0}.shot{display:block;max-height:250px;width:auto;margin:0 auto 14px;border-radius:6px;box-shadow:0 4px 14px #0003;transform:rotate(-1.5deg)}
+.opts.look button img:only-child{width:100%;height:auto;max-height:150px;object-fit:contain}.opts.look button:has(img:only-child){padding:6px}

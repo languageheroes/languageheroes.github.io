@@ -1,6 +1,7 @@
 // Language Heroes online page: games, test, writing and worksheets for one unit (window.UNIT).
 {const U=UNIT,A=window.ASSETS||'../../assets/',$=s=>document.querySelector(s),app=$('#app');
-const pic=(n,c='pic')=>`<img class="${c}" src="${A}pics/${n}.svg" alt="">`,MOODS='ela-1 ela-2 ela-3 ela-4 ela-5 ela-6 ela-7 ela-8 ela-9 emma-1 emma-2 emma-3 emma-5 emma-6 emma-7 emma-8 emma-9 emma-age5 leo-1 leo-2 leo-3 leo-4 leo-5 leo-6 leo-7 leo-8 leo-9 leo-age5 noah-1 noah-2 noah-3 noah-4 noah-5 noah-6 noah-7 noah-8 noah-9 sofia-1 sofia-2 sofia-3 sofia-5 sofia-6 sofia-7 sofia-8 sofia-9 sofia-age5',
+// pic = picture of a word: a photo if the unit has one (photos:[...] in unit.js, file img/obj/<unit>-<word>.webp), else the drawing; icon = always the drawing
+const src=n=>(U.photos||[]).includes(n)?`${A}img/obj/${U.id.slice(4)}-${n}.webp`:`${A}pics/${n}.svg`,pic=(n,c='pic')=>`<img class="${c}" ${(U.photos||[]).includes(n)?'data-photo':''} src="${src(n)}" alt="">`,icon=n=>`<img src="${A}pics/${n}.svg" alt="">`,MOODS='ela-1 ela-2 ela-3 ela-4 ela-5 ela-6 ela-7 ela-8 ela-9 emma-1 emma-2 emma-3 emma-5 emma-6 emma-7 emma-8 emma-9 emma-age5 leo-1 leo-2 leo-3 leo-4 leo-5 leo-6 leo-7 leo-8 leo-9 leo-age5 noah-1 noah-2 noah-3 noah-4 noah-5 noah-6 noah-7 noah-8 noah-9 sofia-1 sofia-2 sofia-3 sofia-5 sofia-6 sofia-7 sofia-8 sofia-9 sofia-age5',
 // emma-5 = Emma, cell 5 of her nine faces (1 happy, 2 laughing, 3 shocked, 4 worried, 5 sad, 6 tired, 7 thinking, 8 proud, 9 excited); without a picture: the nearest one, then the portrait
  mood=n=>{const[p,k]=n.split('-'),has=x=>MOODS.split(' ').includes(x);return!k||has(n)?n:has(p+'-5')&&k==4?p+'-5':p},face=(n,c='face')=>`<img class="${c}" src="${A}img/${mood(n)}.webp" alt="">`;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -15,7 +16,7 @@ const N=['twelve','one','two','three','four','five','six','seven','eight','nine'
 const say=(h,m)=>m==0?`${N[h%12]} o’clock`:m==30?`half past ${N[h%12]}`:m==15?`a quarter past ${N[h%12]}`:m==45?`a quarter to ${N[(h+1)%12]}`:m<30?`${m==10?'ten':'twenty'} past ${N[h%12]}`:`${m==50?'ten':'twenty'} to ${N[(h+1)%12]}`;
 const bar=(back,t,sub='',img='')=>`<div class="bar"><a class="btn back" href="#${back}" aria-label="Back">‹</a>${img}<div><h2>${t}</h2><p>${sub}</p></div></div>`;
 const prog=(i,n)=>`<div class="prog"><i style="width:${i/n*100}%"></i></div>`;
-const media=q=>(q.clock?clock(q.clock):'')+(q.pic?pic(q.pic):'')+(q.img?face(q.img):'')+(q.text?`<p class="read">${q.text}</p>`:'');
+const media=q=>(q.clock?clock(q.clock):'')+(q.pic?pic(q.pic):'')+(q.img?face(q.img):'')+(q.photo?`<img class="shot" src="${A}img/obj/${U.id.slice(4)}-${q.photo}.webp" alt="">`:'')+(q.text?`<p class="read">${q.text}</p>`:'');
 // Sound: short effects for every answer plus hero lines (only the recordings listed in VOICES). The button in the header turns all of it off; the choice is kept.
 const VOICES='',WORDS='',LINES='',HERO=['emma','leo','sofia','ela','noah'];
 let ac=null,on=true,talk=null,turn=0,hero='';const buf={};try{on=localStorage.sound!='off'}catch{}
@@ -43,7 +44,7 @@ const answer=ok=>{turn++;const s=turn%2;ok?good(s&&RIGHT):bad(s&&WRONG)}; // the
 const color=c=>document.body.style.setProperty('--c',c);
 
 function home(){color('#7B2D8E');app.innerHTML=`<div class="hero"><div><div class="tag"><small>${U.name}</small><h1>${U.title}</h1></div>${U.cover?`<img class="cover" src="${A}img/${U.cover}.webp" alt="">`:`<div class="cast">${U.open.map(f=>face(f,'')).join('')}</div><div class="props">${U.props.map(p=>pic(p,'')).join('')}</div>`}</div></div><main><p class="lead">${U.intro}</p>
- <nav class="menu">${[['games','game','Games',`${S.clues.length} of 5 stars`,'#B85C00'],...(U.talk?[['talk','mic','Listen & speak','4 activities','#A0308F']]:[]),['test','trophy','Online test','30 questions, 3 levels','#0B7FB5'],['write','memo','Exam practice','Type your answers','#D1006F'],['worksheets','page','Worksheets','PDFs to print','#2A8A37'],...(U.audio.length?[['listen','headphones','Listening',`${U.audio.length} tracks`,'#7B2D8E']]:[]),...(U.videos.length?[['videos','projector','Videos',`${U.videos.length} videos`,'#C4122F']]:[])].map(([h,p,t,s,c])=>`<a href="#${h}" style="background:${c}">${pic(p,'')}${t}<small>${s}</small></a>`).join('')}</nav></main>`}
+ <nav class="menu">${[['games','game','Games',`${S.clues.length} of 5 stars`,'#B85C00'],...(U.talk?[['talk','mic','Listen & speak','4 activities','#A0308F']]:[]),['test','trophy','Online test','30 questions, 3 levels','#0B7FB5'],['write','memo','Exam practice','Type your answers','#D1006F'],['worksheets','page','Worksheets','PDFs to print','#2A8A37'],...(U.audio.length?[['listen','headphones','Listening',`${U.audio.length} tracks`,'#7B2D8E']]:[]),...(U.videos.length?[['videos','projector','Videos',`${U.videos.length} videos`,'#C4122F']]:[])].map(([h,p,t,s,c])=>`<a href="#${h}" style="background:${c}">${icon(p)}${t}<small>${s}</small></a>`).join('')}</nav></main>`}
 
 function games(){color('#7B2D8E');const all=S.clues.length>4;
  app.innerHTML=`<main>${bar('home','Hero games','Win each game. Get a star and a clue!')}<div class="games">${U.race?`<a href="#race" class="two" style="--c:#C4122F"><span class="pair">${face(vary(HERO[UN%5],3),'')}${face(vary(HERO[(UN+2)%5],1),'')}</span><div><h3>Hero Race</h3><small>For two players on one screen</small></div>${pic('trophy','')}</a><a href="#squares" class="two" style="--c:#7B2D8E"><span class="pair">${face(vary(HERO[(UN+3)%5],2),'')}${face(vary(HERO[(UN+4)%5],4),'')}</span><div><h3>Hero Squares</h3><small>For two players or two teams</small></div>${pic('trophy','')}</a>`:''}${U.heroes.map(h=>`<a href="#${h.game}" style="--c:${h.color}">${face(h.face||h.id,'')}<div><h3>${h.title}</h3><small>${h.name} · ${h.power}</small></div>${pic('star',S.clues.includes(h.id)?'':'lock')}</a>`).join('')}
@@ -89,7 +90,7 @@ function quiz(g,qs,done){let i=0,score=0;const show=()=>{const q=qs[i];g.innerHT
 let mic=null;const stopMic=()=>{const m=mic;mic=null;try{m&&m()}catch{}};
 // other faces in every unit, never the same picture on two units' menus
 const UN=['r1','r2','t1','t2','t3','t4','t5','t6','t7','t8'].indexOf(U.id.slice(4)),vary=(h,i)=>h+'-'+[7,1,9,2,8][(i+UN+(UN>4?2:0))%5];
-const uid=()=>U.id.slice(4),ear=(t='Listen')=>`<button class="ear" id="ear">${pic('speaker','')}<span>${t}</span></button>`;
+const uid=()=>U.id.slice(4),ear=(t='Listen')=>`<button class="ear" id="ear">${icon('speaker')}<span>${t}</span></button>`;
 const TALK={
 1:['Listen and choose','Listen to the heroes. Tap the right answer.',vary(HERO[(0+UN)%5],0),()=>tl()],
 2:['Listen and read','Listen, read and answer the questions.',vary(HERO[(1+UN)%5],2),()=>tr()],
@@ -154,7 +155,7 @@ function race(){hero='';color('#C4122F');
   const show=()=>each(s=>{s.classList.add('shown');s.querySelectorAll('.four button').forEach(b=>{if(b.dataset.w==cur[0])b.className='ok'});later(()=>s.classList.remove('shown'),1600)});
   each((s,p,$)=>{const f=$('.four');f.onpointerdown=e=>{e.preventDefault();tap(p,e.target.closest('button'))};f.onclick=e=>{if(!e.detail)tap(p,e.target.closest('button'))}}); // pointerdown: two fingers at the same time both count
   keys=e=>{const i='12347890'.indexOf(e.key);if(i>-1&&!e.repeat)tap(i>3?1:0,sides[i>3?1:0].querySelectorAll('.four button')[i%4])};
-  move();each((s,p,$)=>$('.q').innerHTML='<p class="big">Ready?</p>');const v=view,imgs=[...new Set(U.words.map(w=>w[0]))].map(n=>new Promise(y=>{const i=new Image();i.onload=i.onerror=y;i.src=`${A}pics/${n}.svg`}));Promise.race([Promise.all(imgs),new Promise(y=>setTimeout(y,8000))]).then(()=>v==view&&say3(3))};
+  move();each((s,p,$)=>$('.q').innerHTML='<p class="big">Ready?</p>');const v=view,imgs=[...new Set(U.words.map(w=>w[0]))].map(n=>new Promise(y=>{const i=new Image();i.onload=i.onerror=y;i.src=src(n)}));Promise.race([Promise.all(imgs),new Promise(y=>setTimeout(y,8000))]).then(()=>v==view&&say3(3))};
  const end=p=>podium(p,'What a race! Well done, both of you.',run,pick);
  const pick=heroes2('Hero Race','Two players, one screen. Who is faster?',`Look at the picture. Tap the right word first and your hero runs! The first hero with ${GOAL} points wins.`,'Start the race',run)}
 
@@ -202,4 +203,5 @@ function videos(){color('#C4122F');app.innerHTML=`<main>${bar('home','Videos',U.
 const tidy=()=>document.querySelectorAll('.party').forEach(x=>x.remove());
 function route(){tidy();keys=null;hush();quiet();stopMic();view++;clearInterval(timer);const h=location.hash.slice(1)||'home',[k,n]=h.split('-');
  if(h=='race'&&U.race)race();else if(h=='squares'&&U.race)squares();else if(G[h])G[h](H(h),frame(H(h)));else if(k=='test'&&U.test[n-1])test(n-1);else if(k=='write'&&U.write[n-1])write(n-1);else if(k=='test')levels('test','Online test','Choose your level.');else if(k=='write')levels('write','Exam practice','Choose your level and type your answers.');else if(k=='talk'&&U.talk)TALK[n]?TALK[n][3]():talks();else if(k=='worksheets')sheets();else if(k=='listen'){listen();const e=$('#a'+n);if(e){e.scrollIntoView();return}}else if(k=='videos')videos();else if(k=='games')games();else if(k=='mystery')mystery();else home();scrollTo(0,0)}
+const ahead=(U.photos||[]).map(n=>{const i=new Image();i.src=src(n);return i}); // the photos are there before a game starts
 addEventListener('hashchange',route);route()}

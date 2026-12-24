@@ -14,12 +14,13 @@ mystery:{q:'Who is in the old photo?',o:[['johnson','Ms Johnson','English teache
 audio:[],   // when the recordings are ready: ['audio/S07.mp3','Track S.07','The Heroes Herald interview']
 videos:[],  // when the videos are ready: ['https://youtu.be/...','Telling the time']
 words:[['scarf','a scarf'],['gloves','gloves'],['coat','a coat'],['dress','a dress'],['shorts','shorts'],['tshirt','a T-shirt'],['trainers','trainers'],['flipflops','flip-flops'],['boots','boots'],['sunglasses','sunglasses'],['hoodie','a hoodie'],['raincoat','a raincoat'],['projector','a projector'],['bin','a rubbish bin'],['headphones','headphones'],['printer','a printer'],['folder','a folder'],['speaker','a speaker'],['stapler','a stapler'],['calculator','a calculator'],['highlighter','a highlighter']],
+photos:['folder','stapler','printer','headphones','projector','bin','calculator','speaker','highlighter'], // the book's own photos (R1-07-A)
 race:1, // the two-player Hero Race, made from words
 talk:{ // Listen & speak. say = what is heard (recording talk/<unit>-<l|r|d><number>.mp3, else the device's own British voice)
 listen:[
  {who:'emma-8',say:'It’s cold and snowy today. I need my scarf and my gloves.',q:'What does Emma need?',o:[['scarf','gloves'],['sunglasses','flipflops'],['tshirt','shorts']]},
  {who:'leo-6',say:'I’m so tired! I get up at half past six every day.',q:'What time does Leo get up?',c:[[6,30],[7,30],[6,0]]},
- {who:'ela-7',say:'There’s no picture on the screen. Can you turn on the projector, please?',q:'What does Ela need?',o:[['projector'],['printer'],['speaker']]},
+ {who:'ela-7',say:'There’s no picture on the screen. Can you turn on the projector, please?',q:'What does Ela need?',o:[['projector'],['printer'],['headphones']]},
  {who:'noah-3',say:'Oh no! It’s raining cats and dogs! Where’s my raincoat?',q:'What does Noah want?',o:[['raincoat'],['sunglasses'],['shorts']]},
  {who:'green',say:'I don’t like wearing dresses. I like wearing hoodies and trainers.',q:'What does Mrs Green like wearing?',o:[['hoodie','trainers'],['dress','trainers'],['dress','boots']]},
  {who:'leo-9',say:'Basketball is at a half past four. It’s four o’clock now. Let’s go!',q:'What time is basketball?',c:[[16,30],[16,0],[17,30]]},
@@ -38,7 +39,9 @@ gap:[ // the pupil says the missing word; a = words that count
  {pic:'sunglasses',q:'It’s very sunny today. I need my ___.',a:['sunglasses','sun glasses']},
  {clock:[10,30],q:'It’s half past ___.',a:['ten','10','half past ten','half past 10','10:30','10.30','it’s half past ten']},
  {pic:'headphones',q:'Shh! Please use your ___ when you listen to music.',a:['headphones','headphone','head phones']},
- {pic:'raincoat',q:'It’s raining! Put on your ___.',a:['raincoat','rain coat']}],
+ {pic:'raincoat',q:'It’s raining! Put on your ___.',a:['raincoat','rain coat']},
+ {photo:'emma4',q:'Emma was four in this photo. She had a red ___.',a:['coat','jacket']},
+ {photo:'noah6',q:'Noah was six in this photo. He could take photos with his dad’s ___.',a:['camera']}],
 chat:[ // the pupil answers a hero and hears the answer again; m = how to start, x = example
  {who:'emma-9',say:'Hi! What’s your favourite lesson?',m:'My favourite lesson is …',x:'My favourite lesson is Music.'},
  {who:'leo-1',say:'What time do you get up?',m:'I get up at …',x:'I get up at seven o’clock.'},
@@ -82,8 +85,8 @@ test:[
  {q:'Which is a classroom instruction?',o:['I like word games.','It was sunny.','Write this down, please!'],a:2},
  {q:'Leo gets up at 07:00. He has breakfast at 07:30. What does he do first?',o:['He gets up.','He has breakfast.','He goes to bed.'],a:0}]},
 {name:'Language Hero',q:[
- {text:'Mrs Green is our Science teacher. She has got grey hair and brown eyes. She arrives at school at eight o’clock. She likes wearing hoodies and trainers because they are comfortable. She dislikes wearing dresses.',q:'What does Mrs Green like wearing?',o:['dresses','hoodies and trainers','coats and boots'],a:1},
- {text:'Mrs Green is our Science teacher. She has got grey hair and brown eyes. She arrives at school at eight o’clock. She likes wearing hoodies and trainers because they are comfortable. She dislikes wearing dresses.',q:'Which question can we answer?',o:['What time does she get up?','What is her favourite season?','What time does she arrive at school?'],a:2},
+ {text:'Mrs Green is our Science teacher. She has got light-brown hair and round glasses. She arrives at school at eight o’clock. She likes wearing hoodies and trainers because they are comfortable. She dislikes wearing dresses.',q:'What does Mrs Green like wearing?',o:['dresses','hoodies and trainers','coats and boots'],a:1},
+ {text:'Mrs Green is our Science teacher. She has got light-brown hair and round glasses. She arrives at school at eight o’clock. She likes wearing hoodies and trainers because they are comfortable. She dislikes wearing dresses.',q:'Which question can we answer?',o:['What time does she get up?','What is her favourite season?','What time does she arrive at school?'],a:2},
  {q:'A: “What’s the new teacher like?”  B: “___”',o:['He’s calm and kind.','He’s tall and thin.','He likes tea.'],a:0},
  {q:'The film starts at three o’clock. It’s a quarter to three. How many minutes have we got?',o:['5','15','45'],a:1},
  {q:'When my dad was ten, he ___ a big box of comics.',o:['was','could','had'],a:2},
