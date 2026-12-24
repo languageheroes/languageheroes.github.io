@@ -77,3 +77,9 @@ input,textarea{font:400 18px Poppins;width:100%;padding:12px 14px;border:3px sol
 @media(orientation:landscape) and (min-width:900px) and (min-height:600px){.four button{font-size:clamp(26px,4.4vh,54px);min-height:clamp(72px,12vh,150px)}.q .big{font-size:clamp(52px,10vh,120px)}.info{font-size:28px}.info .pts{font-size:40px}.four.pics img{height:clamp(84px,14vh,170px)}}
 .mute{background:#FFF3C4!important;font-size:16px!important;margin-top:10px;border-radius:14px;padding:10px}
 @media(max-width:400px){.top span{font-size:14px;white-space:nowrap}.top div{gap:7px;padding:4px 12px}.top img{height:50px}}
+/* Hero Squares */
+@media(min-width:760px){.games .two{grid-column:auto}}
+.turns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}.turns div{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:40px;border:4px solid #ddd;opacity:.55;font:700 18px Fredoka}.turns .now{border-color:var(--c);opacity:1;background:#fff}.turns img{width:44px;height:44px;border-radius:50%;object-fit:cover;object-view-box:inset(5% 15% 25% 15%)}
+.turns .p0,.sq3 .p0,.sqp.p0{--c:#0B6A98}.turns .p1,.sq3 .p1,.sqp.p1{--c:#B85C00}.turns b{color:var(--c)}.sqp{border-color:var(--c)}.sqp .ask{text-align:center}
+.sq3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:min(420px,max(230px,100vh - 350px));margin:auto}.sq3 button{aspect-ratio:1;padding:0;font-size:38px;background:#E9F8FE;color:#1b2a6b;border:4px solid #7fc4e4;overflow:hidden;min-height:0}.sq3 .own{border-color:var(--c);background:#fff}.sq3 img{width:100%;height:100%;object-fit:cover;object-view-box:inset(5% 15% 25% 15%)}.sq3 .won{animation:hop .4s 3;border-color:#FFD400;box-shadow:0 0 0 5px #FFD400}
+.podium.draw div+div img:first-child{width:150px;height:150px;border-color:#FFD400}
