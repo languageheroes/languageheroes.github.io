@@ -11,7 +11,7 @@ heroes:[
  {id:'sofia',face:'sofia-2',name:'Sofia',power:'Star Actor',color:'#B85C00',game:'reply',title:'What’s my line?',how:'Read the scene. Choose the best answer.',clue:'There are a lot of them in the canteen.'}],
 mystery:{pics:1,q:'What is in the picture from Coach Davis’s bag?',o:[['scissors','scissors'],['ball','a ball'],['key','a key'],['spoon','a spoon']],a:'spoon',end:'bulb',
  yes:'You’ve got it! It’s a picture of a big spoon.',more:'A spoon? What does it mean? And the light in Room 13 works now. There are five chairs in the room!',no:'Look at the clues again. What can you find in the canteen?'},
-audio:[],   // when the recordings are ready: ['audio/T2.1.mp3','Track T2.1','School subjects']
+audio:[["audio/T2.8.mp3?v=6f774b2d", "Track T2.8", "Page 59, Exercise 1, Song"]],   // when the recordings are ready: ['audio/T2.1.mp3','Track T2.1','School subjects']
 videos:[],  // filled by src/make-videos.py
 words:[['globe','Social Studies'],['laptop','IT'],['palette','Art'],['trumpet','Music'],['ball','P.E.'],['testtube','Science'],['scissors','scissors'],['glue','glue'],['ruler','a ruler'],['rubber','a rubber'],['dictionary','a dictionary'],['bookshelf','a bookshelf'],['pencil','a pencil'],['backpack','a school bag'],['timetable','a timetable'],['page','a sheet of paper'],['num55','fifty-five'],['num67','sixty-seven'],['num72','seventy-two'],['num89','eighty-nine'],['num94','ninety-four']],
 race:1,
