@@ -14,6 +14,37 @@ mystery:{q:'Who is in the old photo?',o:[['johnson','Ms Johnson','English teache
 audio:[],   // when the recordings are ready: ['audio/S07.mp3','Track S.07','The Heroes Herald interview']
 videos:[],  // when the videos are ready: ['https://youtu.be/...','Telling the time']
 words:[['scarf','a scarf'],['gloves','gloves'],['coat','a coat'],['dress','a dress'],['shorts','shorts'],['tshirt','a T-shirt'],['trainers','trainers'],['flipflops','flip-flops'],['boots','boots'],['sunglasses','sunglasses'],['hoodie','a hoodie'],['raincoat','a raincoat'],['projector','a projector'],['bin','a rubbish bin'],['headphones','headphones'],['printer','a printer'],['folder','a folder'],['speaker','a speaker'],['stapler','a stapler'],['calculator','a calculator'],['highlighter','a highlighter']],
+race:1, // the two-player Hero Race, made from words
+talk:{ // Listen & speak. say = what is heard (recording talk/<unit>-<l|r|d><number>.mp3, else the device's own British voice)
+listen:[
+ {who:'emma-8',say:'It’s cold and snowy today. I need my scarf and my gloves.',q:'What does Emma need?',o:[['scarf','gloves'],['sunglasses','flipflops'],['tshirt','shorts']]},
+ {who:'leo-6',say:'I’m so tired! I get up at half past six every day.',q:'What time does Leo get up?',c:[[6,30],[7,30],[6,0]]},
+ {who:'ela-7',say:'There’s no picture on the screen. Can you turn on the projector, please?',q:'What does Ela need?',o:[['projector'],['printer'],['speaker']]},
+ {who:'noah-3',say:'Oh no! It’s raining cats and dogs! Where’s my raincoat?',q:'What does Noah want?',o:[['raincoat'],['sunglasses'],['shorts']]},
+ {who:'green',say:'I don’t like wearing dresses. I like wearing hoodies and trainers.',q:'What does Mrs Green like wearing?',o:[['hoodie','trainers'],['dress','trainers'],['dress','boots']]},
+ {who:'leo-9',say:'Basketball is at a half past four. It’s four o’clock now. Let’s go!',q:'What time is basketball?',c:[[16,30],[16,0],[17,30]]},
+ {who:'sofia-2',say:'When I was five, I could dance, but I couldn’t read.',q:'What could Sofia do when she was five?',t:['She could dance.','She could read.','She could dance and read.']},
+ {who:'emma-1',say:'My new friend has got short black hair. She’s very kind and funny.',q:'What is Emma’s new friend like?',t:['She’s kind and funny.','She’s got black hair.','She likes singing.']}],
+read:{title:'Leo’s old photo',img:'leo-age5',
+ s:['This is an old photo of Leo.','He was five years old.','It was summer, and the weather was hot and sunny.','Leo had a green T-shirt and brown shorts.','He could run very fast, but he couldn’t tell the time.','Now Leo can tell the time, and he loves basketball.','And he is still very fast!'],
+ q:[{q:'How old was Leo in the photo?',o:['five','seven','ten'],a:0},
+  {q:'What was the weather like?',o:['It was cold and snowy.','It was hot and sunny.','It was rainy.'],a:1},
+  {q:'What colour was his T-shirt?',o:['brown','blue','green'],a:2},
+  {q:'What could Leo do when he was five?',o:['He could run very fast.','He could tell the time.','He could play the guitar.'],a:0},
+  {q:'What can Leo do now?',o:['He can’t run.','He can tell the time.','He can’t play basketball.'],a:1}]},
+gap:[ // the pupil says the missing word; a = words that count
+ {pic:'gloves',q:'My hands are cold. Where are my ___?',a:['gloves']},
+ {pic:'calculator',q:'This Maths question is difficult. Can I use your ___?',a:['calculator']},
+ {pic:'sunglasses',q:'It’s very sunny today. I need my ___.',a:['sunglasses','sun glasses']},
+ {clock:[10,30],q:'It’s half past ___.',a:['ten','10','half past ten','half past 10','10:30','10.30','it’s half past ten']},
+ {pic:'headphones',q:'Shh! Please use your ___ when you listen to music.',a:['headphones','headphone','head phones']},
+ {pic:'raincoat',q:'It’s raining! Put on your ___.',a:['raincoat','rain coat']}],
+chat:[ // the pupil answers a hero and hears the answer again; m = how to start, x = example
+ {who:'emma-9',say:'Hi! What’s your favourite lesson?',m:'My favourite lesson is …',x:'My favourite lesson is Music.'},
+ {who:'leo-1',say:'What time do you get up?',m:'I get up at …',x:'I get up at seven o’clock.'},
+ {who:'sofia-9',say:'What do you like wearing in summer?',m:'I like wearing …',x:'I like wearing shorts and a T-shirt.'},
+ {who:'noah-1',say:'What is your best friend like?',m:'My best friend is … and …',x:'My best friend is funny and kind.'},
+ {who:'ela-1',say:'What could you do when you were six?',m:'I could …, but I couldn’t …',x:'I could swim, but I couldn’t ride a bike.'}]},
 spell:[['scarf','scarf'],['gloves','gloves'],['boots','boots'],['shorts','shorts'],['trainers','trainers'],['hoodie','hoodie'],['raincoat','raincoat'],['folder','folder'],['printer','printer'],['speaker','speaker'],['stapler','stapler'],['projector','projector']],
 order:['Look at the screen, please!','Talk with your partner, please!','What is your favourite lesson?','What time do you get up?','I like learning new words.','I could swim when I was six.','The weather was cold and snowy.','I prefer wearing shorts in summer.','She has got long curly hair.','We have Drama on Tuesdays.'],
 reply:[
