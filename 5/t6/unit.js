@@ -12,7 +12,7 @@ heroes:[
 mystery:{pics:1,q:'What does Ela’s dad need for his soup?',o:[['onion','an onion'],['carrot','a carrot'],['mushroom','a mushroom'],['potato','a potato']],a:'potato',end:'star',
  yes:'You’ve got it! He needs potatoes. A lot of potatoes!',more:'But there isn’t a potato on any of the tables! Where are they?',no:'Look at the clues again. What can we make chips with?'},
 audio:[],   // when the recordings are ready: ['audio/T6.1.mp3','Track T6.1','Food and drink']
-videos:[],  // when the videos are ready: ['https://youtu.be/...','How much, how many']
+videos:[],  // filled by src/make-videos.py
 words:[['pasta','pasta'],['lettuce','lettuce'],['cucumber','a cucumber'],['mushroom','a mushroom'],['nuts','nuts'],['olives','olives'],['lemon','a lemon'],['cheese','cheese'],['butter','butter'],['flour','flour'],['oil','oil'],['jam','jam'],['honey','honey'],['biscuit','a biscuit'],['icecream','ice cream'],['cake','cake'],['soup','soup'],['milk','a glass of milk'],['chicken','chicken'],['beef','beef'],['menu','a menu'],['apron','an apron']],
 race:1,
 talk:{ // Listen & speak; see r1/unit.js for the rules

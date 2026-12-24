@@ -12,7 +12,7 @@ heroes:[
 mystery:{pics:1,q:'What is behind the bush?',o:[['fox','a fox'],['greydog','a dog'],['badger','a badger'],['deer','a deer']],a:'greydog',end:'star',
  yes:'You’ve got it! It’s a friendly dog. But his name really is Wolf!',more:'Shh! Now it’s night. What is that strange sound near the lake?',no:'Look at the clues again. Which animal says, “Woof”?'},
 audio:[],   // when the recordings are ready: ['audio/T7.1.mp3','Track T7.1','Wild animals']
-videos:[],  // when the videos are ready: ['https://youtu.be/...','Superlatives']
+videos:[],  // filled by src/make-videos.py
 words:[['bear','a bear'],['crocodile','a crocodile'],['eagle','an eagle'],['elephant','an elephant'],['giraffe','a giraffe'],['monkey','a monkey'],['parrot','a parrot'],['snake','a snake'],['tiger','a tiger'],['whale','a whale'],['wolf','a wolf'],['zebra','a zebra'],['camel','a camel'],['bee','a bee'],['penguin','a penguin'],['kangaroo','a kangaroo'],['panda','a panda'],['lion','a lion'],['fox','a fox'],['owl','an owl'],['desert','a desert'],['mountain','a mountain']],
 race:1,
 talk:{ // Listen & speak; see r1/unit.js for the rules

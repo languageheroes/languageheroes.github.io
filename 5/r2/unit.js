@@ -12,7 +12,7 @@ heroes:[
 mystery:{pics:1,q:'What animal is in the bag?',o:[['octopus','an octopus'],['dolphin','a dolphin'],['turtle','a sea turtle'],['jellyfish','a jellyfish']],a:'turtle',end:'card',
  yes:'You’ve got it! It’s a sea turtle. The heroes and Dr Lee helped it. Now it’s back in the sea!',more:'Look! There’s a card in Ela’s bag: “Well done, Heroes! H.” Who is H?',no:'Look at the clues again. Which animal has got a shell?'},
 audio:[["audio/R2.2.mp3", "Track R2.2", "Page 17, Exercise 1"], ["audio/R2.5.mp3", "Track R2.5", "Page 22, Exercise 1"]],   // when the recordings are ready: ['audio/R2.1.mp3','Track R2.1','Where are they?']
-videos:[],  // when the videos are ready: ['https://youtu.be/...','Past simple']
+videos:[],  // filled by src/make-videos.py
 words:[['farmer','a farmer'],['doctor','a doctor'],['singer','a singer'],['police','a police officer'],['teacher','a teacher'],['firefighter','a firefighter'],['chef','a chef'],['octopus','an octopus'],['crab','a crab'],['dolphin','a dolphin'],['turtle','a sea turtle'],['jellyfish','a jellyfish'],['starfish','a starfish'],['broccoli','broccoli'],['chips','chips'],['chocolate','chocolate'],['egg','an egg'],['salad','green salad'],['burger','a hamburger'],['sweets','sweets'],['grapes','grapes'],['museum','a museum']],
 race:1,
 talk:{ // Listen & speak; see r1/unit.js for the rules

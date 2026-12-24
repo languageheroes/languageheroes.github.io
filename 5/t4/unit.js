@@ -12,7 +12,7 @@ heroes:[
 mystery:{pics:1,q:'What is in the guitar case?',o:[['key','an old key'],['card','a card from H.'],['notes','a song'],['oldmap','an old map']],a:'oldmap',end:'star',
  yes:'You’ve got it! It’s an old map of the city.',more:'There’s a red star on the map! Whose map is it? And where does it go?',no:'Look at the clues again. What helps you to find a place?'},
 audio:[],   // when the recordings are ready: ['audio/T4.1.mp3','Track T4.1','My family tree']
-videos:[],  // when the videos are ready: ['https://youtu.be/...','Present continuous']
+videos:[],  // filled by src/make-videos.py
 words:[['tent','camping'],['fishing','fishing'],['bike','cycling'],['barbecue','having a barbecue'],['basket','having a picnic'],['dice','playing a board game'],['petdog','taking care of a pet'],['guitar','playing the guitar'],['broom','tidying up'],['sofa','resting'],['swim','swimming'],['jog','running'],['kite','flying a kite'],['grandma','grandmother'],['grandpa','grandfather'],['baby','a baby'],['pizza','making pizza'],['camera','taking a photo']],
 race:1,
 talk:{ // Listen & speak; see r1/unit.js for the rules

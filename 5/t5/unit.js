@@ -12,7 +12,7 @@ heroes:[
 mystery:{pics:1,q:'Which place is under the red star?',o:[['castle','the castle'],['tallhouse','a tall house'],['tower','the clock tower'],['bridge','the bridge']],a:'tallhouse',end:'star',
  yes:'You’ve got it! It’s a tall, narrow house in an old street.',more:'There’s a letter on the door! Who lives here?',no:'Look at the clues again. What has got a round window?'},
 audio:[],   // when the recordings are ready: ['audio/T5.1.mp3','Track T5.1','Places in the city']
-videos:[],  // when the videos are ready: ['https://youtu.be/...','Comparatives']
+videos:[],  // filled by src/make-videos.py
 words:[['castle','a castle'],['mosque','a mosque'],['museum','a museum'],['cinema','a cinema'],['playground','a playground'],['gallery','an art gallery'],['bridge','a bridge'],['tower','a clock tower'],['lighthouse','a lighthouse'],['busstop','a bus stop'],['bed','a bed'],['wardrobe','a wardrobe'],['bath','a bath'],['fridge','a fridge'],['oven','an oven'],['armchair','an armchair'],['sofa','a sofa'],['bookshelf','a bookcase'],['stairs','stairs'],['flats','flats']],
 race:1,
 talk:{ // Listen & speak; see r1/unit.js for the rules

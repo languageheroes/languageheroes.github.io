@@ -12,7 +12,7 @@ heroes:[
 mystery:{q:'Who is in the old photo?',o:[['johnson','Ms Johnson','English teacher'],['baker','Mr Baker','school caretaker'],['davis','Coach Davis','P.E. teacher'],['green','Mrs Green','Science teacher']],a:'davis',
  yes:'You’ve got it! It’s Coach Davis. He was twelve in the photo.',more:'But look in your bag. There’s a gold star! Who is it from?',no:'Look at the clues again. Which teacher loves sport?'},
 audio:[["audio/R1.1.mp3", "Track R1.1", "Page 6, Exercise 2"], ["audio/R1.2.mp3", "Track R1.2", "Page 7, Exercise 1"], ["audio/R1.6.mp3", "Track R1.6", "Page 14, Exercise 1"]],   // when the recordings are ready: ['audio/S07.mp3','Track S.07','The Heroes Herald interview']
-videos:[],  // when the videos are ready: ['https://youtu.be/...','Telling the time']
+videos:[],  // filled by src/make-videos.py
 words:[['scarf','a scarf'],['gloves','gloves'],['coat','a coat'],['dress','a dress'],['shorts','shorts'],['tshirt','a T-shirt'],['trainers','trainers'],['flipflops','flip-flops'],['boots','boots'],['sunglasses','sunglasses'],['hoodie','a hoodie'],['raincoat','a raincoat'],['projector','a projector'],['bin','a rubbish bin'],['headphones','headphones'],['printer','a printer'],['folder','a folder'],['speaker','a speaker'],['stapler','a stapler'],['calculator','a calculator'],['highlighter','a highlighter']],
 photos:['folder','stapler','printer','headphones','projector','bin','calculator','speaker','highlighter'], // the book's own photos (R1-07-A)
 race:1, // the two-player Hero Race, made from words

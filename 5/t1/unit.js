@@ -12,7 +12,7 @@ heroes:[
 mystery:{pics:1,q:'Where is the lost student from?',o:[['flag-ca','Canada'],['flag-tr','Türkiye'],['flag-jp','Japan'],['flag-br','Brazil']],a:'flag-jp',end:'key',
  yes:'You’ve got it! She’s Aiko and she’s from Japan. She isn’t lost now. She’s with the heroes!',more:'Look! Mr Baker has got an old key for the heroes. Which door is it for?',no:'Look at the clues again. What is on the flag?'},
 audio:[],   // when the recordings are ready: ['audio/T1.1.mp3','Track T1.1','School clubs']
-videos:[],  // when the videos are ready: ['https://youtu.be/...','To be, a / an / the']
+videos:[],  // filled by src/make-videos.py
 words:[['chess','Chess Club'],['palette','Art Club'],['clapper','Film Club'],['herb','Environment Club'],['robot','Technology Club'],['masks','Drama Club'],['guitar','Music Club'],['microscope','Science Club'],['key','an old key'],['flag-tr','Türkiye'],['flag-gb','the UK'],['flag-jp','Japan'],['flag-br','Brazil'],['flag-ca','Canada'],['flag-az','Azerbaijan'],['flag-it','Italy'],['shh','Be quiet!'],['nophone','No phones!']],
 race:1,
 talk:{ // Listen & speak; see r1/unit.js for the rules

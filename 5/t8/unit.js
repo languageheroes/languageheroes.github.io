@@ -12,7 +12,7 @@ heroes:[
 mystery:{pics:1,q:'What is in Leo’s suitcase?',o:[['guitar','a guitar'],['tent','a tent'],['telescope','a telescope'],['sandwich','a sandwich']],a:'sandwich',end:'star',
  yes:'You’ve got it! It’s the biggest sandwich in the school!',more:'Now everybody is ready for the trip. Can you see the stars tonight?',no:'Look at the clues again. Leo is always hungry!'},
 audio:[],   // when the recordings are ready: ['audio/T8.1.mp3','Track T8.1','Our planet and the sky']
-videos:[],  // when the videos are ready: ['https://youtu.be/...','Be going to']
+videos:[],  // filled by src/make-videos.py
 words:[['volcano','a volcano'],['island','an island'],['ocean','an ocean'],['waterfall','a waterfall'],['desert','a desert'],['mountain','a mountain'],['moon','the Moon'],['sun','the Sun'],['globe','the Earth'],['planet','a planet with rings'],['telescope','a telescope'],['rocket','a rocket'],['astronaut','an astronaut'],['suitcase','a suitcase'],['plane','a plane'],['train','a train'],['sandcastle','a sandcastle'],['coaster','a roller coaster'],['postcard','a postcard'],['sunrise','the sunrise']],
 race:1,
 talk:{ // Listen & speak; see r1/unit.js for the rules

@@ -10,3 +10,6 @@
 .track .time{display:flex;justify-content:space-between;font-weight:600;font-variant-numeric:tabular-nums;margin-bottom:4px}
 .track .row{justify-content:center}.track [aria-pressed=true]{background:var(--ink)}
 .track .plain{background:#fff;color:var(--p)}
+/* pages behind the video QR codes */
+.video .topic{font-weight:600;font-size:1.15rem;margin:.2rem 0}.video video{width:100%;aspect-ratio:16/9;border-radius:14px;background:#000;display:block;margin-top:1rem}.video.has{max-width:860px;padding-top:20px}.video.has .card{padding-top:1.2rem}
+.video h1{font-size:clamp(30px,8.6vw,44px)}.video.has .card{max-width:none;width:100%}

@@ -12,7 +12,7 @@ heroes:[
 mystery:{pics:1,q:'Where are the costumes?',o:[['masks','at the theatre'],['books','in the library'],['thread','in the tailor’s shop'],['ball','in the sports hall']],a:'thread',end:'card',
  yes:'You’ve got it! The costumes are in Mrs Rivera’s shop. She’s Sofia’s mum. Now they’re clean and ready!',more:'There’s a card in the hat box: “Clothes don’t make a hero. Hearts do. H.” H isn’t a thief. H helps people!',no:'Look at the clues again. Where do people sew clothes?'},
 audio:[],   // when the recordings are ready: ['audio/T3.1.mp3','Track T3.1','Clothes and accessories']
-videos:[],  // when the videos are ready: ['https://youtu.be/...','Always, often, never']
+videos:[],  // filled by src/make-videos.py
 words:[['cap','a cap'],['hat','a hat'],['boots','boots'],['belt','a belt'],['necklace','a necklace'],['skirt','a skirt'],['jumper','a jumper'],['watch','a watch'],['handbag','a handbag'],['scarf','a scarf'],['gloves','gloves'],['glasses','glasses'],['jeans','jeans'],['eye','an eye'],['ear','an ear'],['nose','a nose'],['foot','a foot'],['toothbrush','brush your teeth'],['jog','go jogging'],['shopping','go shopping'],['game','play video games'],['headphones','listen to music']],
 race:1,
 talk:{ // Listen & speak; see r1/unit.js for the rules
