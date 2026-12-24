@@ -18,7 +18,7 @@ const prog=(i,n)=>`<div class="prog"><i style="width:${i/n*100}%"></i></div>`;
 const media=q=>(q.clock?clock(q.clock):'')+(q.pic?pic(q.pic):'')+(q.img?face(q.img):'')+(q.text?`<p class="read">${q.text}</p>`:'');
 const color=c=>document.body.style.setProperty('--c',c);
 
-function home(){color('#7B2D8E');app.innerHTML=`<div class="hero"><div><div class="tag"><small>${U.name}</small><h1>${U.title}</h1></div>${face('group','kids')}</div></div><main><p class="lead">${U.intro}</p>
+function home(){color('#7B2D8E');app.innerHTML=`<div class="hero"><div><div class="tag"><small>${U.name}</small><h1>${U.title}</h1></div>${U.cover?`<img class="cover" src="${A}img/${U.cover}.webp" alt="">`:`<div class="cast">${U.open.map(f=>face(f,'')).join('')}</div><div class="props">${U.props.map(p=>pic(p,'')).join('')}</div>`}</div></div><main><p class="lead">${U.intro}</p>
  <nav class="menu">${[['games','game','Games',`${S.clues.length} of 5 stars`,'#B85C00'],['test','trophy','Online test','30 questions, 3 levels','#0B7FB5'],['write','memo','Exam practice','Type your answers','#D1006F'],['worksheets','page','Worksheets','PDFs to print','#2A8A37'],...(U.audio.length?[['listen','headphones','Listening',`${U.audio.length} tracks`,'#7B2D8E']]:[]),...(U.videos.length?[['videos','projector','Videos',`${U.videos.length} videos`,'#C4122F']]:[])].map(([h,p,t,s,c])=>`<a href="#${h}" style="background:${c}">${pic(p,'')}${t}<small>${s}</small></a>`).join('')}</nav></main>`}
 
 function games(){color('#7B2D8E');const all=S.clues.length>4;

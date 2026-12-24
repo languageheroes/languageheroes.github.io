@@ -1,6 +1,7 @@
 // All content of the Revision 1 online page. To make the next unit, copy this folder and change this file.
 window.UNIT={
 id:'lh5-r1',book:'Language Heroes 5',name:'Revision 1',title:'A Star in My Bag',
+open:['emma-3', 'sofia-8', 'ela-4', 'noah-9', 'leo-8'],props:['backpack', 'star', 'camera'], // cover:'open-r1' takes their place when the book's opening picture is ready
 intro:'It’s Show and Tell day. There’s an old photo on the table, but there isn’t a name on it! Play five games, win five stars and solve the mystery.',
 heroes:[
  {id:'noah',face:'noah-1',name:'Noah',power:'Eagle Eye',color:'#0B7FB5',game:'match',title:'Picture pairs',how:'Find the pictures and their words.',clue:'The person in the photo was twelve years old.'},

@@ -1,6 +1,7 @@
 // All content of the Revision 2 online page.
 window.UNIT={
 id:'lh5-r2',book:'Language Heroes 5',name:'Revision 2',title:'The Seaside Trip',
+open:['emma-9', 'leo-9', 'ela-9', 'sofia-1', 'noah-1'],props:['sun', 'boat', 'crab', 'beach'], // cover:'open-r2' takes their place when the book's opening picture is ready
 intro:'The heroes are at Sandy Bay. Noah can see a plastic bag in the sea, and there’s an animal in it! Play five games, win five stars and find out: what animal is it?',
 heroes:[
  {id:'noah',face:'noah-2',name:'Noah',power:'Eagle Eye',color:'#0B7FB5',game:'match',title:'Picture pairs',how:'Find the pictures and their words.',clue:'I can see something green in the bag.'},
