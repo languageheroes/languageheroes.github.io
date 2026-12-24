@@ -44,7 +44,7 @@ input,textarea{font:400 18px Poppins;width:100%;padding:12px 14px;border:3px sol
 .face[src*=age]{border-radius:6px;border:8px solid #fff;border-bottom-width:24px;box-shadow:0 3px 12px #0004;transform:rotate(-3deg);width:170px}
 .cast{display:flex;justify-content:center;flex-wrap:wrap;margin:18px auto 6px;max-width:900px;padding:0 6px}.cast img{width:clamp(104px,18vw,170px);border:6px solid #fff;border-bottom-width:16px;border-radius:8px;box-shadow:0 4px 12px #0003;margin:-4px;animation:drop .5s both}
 .cast img:nth-child(odd){transform:rotate(-4deg)}.cast img:nth-child(even){transform:rotate(4deg) translateY(8px)}.cast img:nth-child(2){animation-delay:.1s}.cast img:nth-child(3){animation-delay:.2s}.cast img:nth-child(4){animation-delay:.3s}.cast img:nth-child(5){animation-delay:.4s}@keyframes drop{from{opacity:0;translate:0 -30px}}
-.props{display:flex;gap:16px;justify-content:center;margin:22px 0 14px}.props img{width:clamp(44px,9vw,64px)}.cover{width:min(900px,100%);border-radius:22px 22px 0 0;margin-top:14px}
+.props{display:flex;gap:16px;justify-content:center;margin:22px 0 14px}.props img{width:clamp(44px,9vw,64px)}.cover{width:min(900px,100%,max(320px,96vh));border-radius:22px 22px 0 0;margin-top:14px}
 .hero .cast:last-child{margin-bottom:26px}
 
 .top .snd{margin-left:0;background:#fff;color:var(--p);border:3px solid var(--p);box-shadow:none;font-size:15px;min-height:44px;padding:4px 12px;white-space:nowrap}.top .snd[aria-pressed=false]{background:#eee;color:#444;border-color:#777}@media print{.snd{display:none}}
