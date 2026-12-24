@@ -74,10 +74,10 @@ write:[
  {q:'Put in order: more / you / water / should / drink',a:['you should drink more water']},
  {q:'Write the negative: We visited the museum.',a:['we didn’t visit the museum','we did not visit the museum']},
  {q:'Complete: It’s ______ day of the year. (hot)',a:['the hottest','it’s the hottest day of the year','it is the hottest day of the year']},
- {q:'Your friend can’t find a bag. You can help. What do you say?',a:['don’t worry','don’t worry, i can help you','don’t worry i can help','i can help you','i can help']},
+ {q:'Your friend can’t find a bag. You can help. What do you say?',a:['don’t worry, i can help you','don’t worry','can i help you','i’ll help you','i will help you','don’t worry, i’ll help you','let’s look for it','don’t worry, let’s look for it','we can look for it','don’t worry i can help','i can help you','i can help']},
  {q:'Write about you: What did you do last weekend?',free:'I went to the cinema with my family.'}]},
 {name:'Language Hero',q:[
- {q:'Write the question. — “______?”  — “I bought some apples.”',a:['what did you buy']},
+ {q:'Write the question. — “______?”  — “I bought some apples.” (buy)',a:['what did you buy']},
  {q:'Write the short answer. — “Did you swim yesterday?”  — “No, ______.”',a:['i didn’t','no, i didn’t','i did not','no, i did not']},
  {q:'Complete: This is ______ house in the street. (beautiful)',a:['the most beautiful','this is the most beautiful house in the street']},
  {q:'Write a rule: we / must / the sea / clean / keep',a:['we must keep the sea clean']},

@@ -26,19 +26,20 @@ function games(){color('#7B2D8E');const all=S.clues.length>4;
 function mystery(){color('#1b2a6b');const got=U.heroes.filter(h=>S.clues.includes(h.id)),all=got.length==U.heroes.length;
  app.innerHTML=`<main>${bar('games','The big mystery',U.mystery.q)}<ul class="clues">${got.map(h=>`<li>${face(h.id,'')}<span>${h.clue}</span></li>`).join('')}</ul>${all?`<div class="sus">${U.mystery.o.map(([i,n,j])=>`<button data-i="${i}">${U.mystery.pics?pic(i,''):face(i,'')}${n}<small>${j||''}</small></button>`).join('')}</div><p class="say" aria-live="polite"></p>`:`<div class="end"><p class="ask">You’ve got ${got.length} of 5 clues. Play the games and find them all!</p><a class="btn" href="#games">Play</a></div>`}</main>`;
  app.querySelectorAll('.sus button').forEach(b=>b.onclick=()=>{if(b.dataset.i!=U.mystery.a){const s=$('.say');s.className='say r';s.textContent=U.mystery.no;return}
-  S.solved=1;save();$('main').innerHTML=`<div class="panel end" style="margin-top:20px">${U.mystery.pics?pic(U.mystery.a):face(U.mystery.a)}<p class="big">Mystery solved!</p><p class="ask">${U.mystery.yes}</p>${pic(U.mystery.end||'star','')}<p class="clue">${U.mystery.more}</p><div class="row"><a class="btn" href="#home">Home</a><a class="btn alt" href="#test">Online test</a></div></div>`;scrollTo(0,0)})}
+  S.solved=1;save();party();$('main').innerHTML=`<div class="panel end" style="margin-top:20px">${U.mystery.pics?pic(U.mystery.a):face(U.mystery.a)}<p class="big">Mystery solved!</p><p class="ask">${U.mystery.yes}</p>${pic(U.mystery.end||'star','')}<p class="clue">${U.mystery.more}</p><div class="row"><a class="btn" href="#home">Home</a><a class="btn alt" href="#test">Online test</a></div></div>`;scrollTo(0,0)})}
 
 const H=g=>U.heroes.find(h=>h.game==g);
 function frame(h){color(h.color);app.innerHTML=`<main>${bar('games',h.title,h.how,face(h.id,''))}<div class="panel" id="g"></div></main>`;return $('#g')}
-function finish(h,win,text){view++;clearInterval(timer);if(win&&!S.clues.includes(h.id)){S.clues.push(h.id);save()}
- $('#g').innerHTML=`<div class="end">${pic(win?'star':'lens','')}<p class="big">${win?'You’ve got a star!':'Good try!'}</p><p>${text}</p>${win?`<p class="clue">${h.clue}</p>`:''}<div class="row"><button id="again" class="${win?'alt':''}">Play again</button>${win?`<a class="btn" href="#${S.clues.length>4?'mystery':'games'}">${S.clues.length>4?'Solve the mystery':'Next game'}</a>`:''}</div></div>`;$('#again').onclick=route}
+const party=()=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const d=document.createElement('div');d.className='party';d.innerHTML=[...Array(36)].map((_,i)=>`<i style="left:${Math.random()*100}%;background:${['#FFD400','#E6007E','#0B7FB5','#3BA648','#7B2D8E'][i%5]};animation-delay:${Math.random()*.6}s"></i>`).join('');document.body.append(d);setTimeout(()=>d.remove(),3400)};
+function finish(h,win,text){if(win)party();view++;clearInterval(timer);if(win&&!S.clues.includes(h.id)){S.clues.push(h.id);save()}
+ $('#g').innerHTML=`<div class="end"><div class="win${win?' jump':''}">${face(h.id,'')}${win?pic('star',''):''}</div><p class="big">${win?'You’ve got a star!':'Good try!'}</p><p>${text}</p>${win?`<p class="clue">${h.clue}</p>`:''}<div class="row"><button id="again" class="${win?'alt':''}">Play again</button>${win?`<a class="btn" href="#${S.clues.length>4?'mystery':'games'}">${S.clues.length>4?'Solve the mystery':'Next game'}</a>`:''}</div></div>`;$('#again').onclick=route}
 
 const G={
 match(h,g){const set=mix(U.words).slice(0,6);const cards=mix(set.flatMap(([p,w])=>[{k:p,x:pic(p,''),n:'picture'},{k:p,x:w,n:w}]));let open=[],left=6,moves=0;
- g.innerHTML=`<div class="mem">${cards.map((c,i)=>`<button data-i="${i}" aria-label="card ${i+1}">?</button>`).join('')}</div><p class="say" aria-live="polite">Tap two cards.</p>`;
+ g.innerHTML=`<div class="mem">${cards.map((c,i)=>`<button data-i="${i}" aria-label="card ${i+1}">${pic('star','')}</button>`).join('')}</div><p class="say" aria-live="polite">Tap two cards.</p>`;
  g.querySelector('.mem').onclick=e=>{const b=e.target.closest('button');if(!b||b.className||open.length>1)return;const c=cards[b.dataset.i];b.className='up';b.innerHTML=c.x;open.push([b,c]);if(open.length<2)return;moves++;
   const[[a,x],[d,y]]=open;if(x.k==y.k){a.className=d.className='done';open=[];left--;$('.say').textContent=`Yes! ${set.find(s=>s[0]==x.k)[1]}`;if(!left)later(()=>finish(h,1,`You found all six pairs in ${moves} turns.`),900)}
-  else later(()=>{for(const[b]of open){b.className='';b.textContent='?'}open=[]},1000)}},
+  else later(()=>{for(const[b]of open){b.className='';b.innerHTML=pic('star','')}open=[]},1000)}},
 spell(h,g){build(h,g,mix(U.spell).slice(0,6).map(([p,w])=>({top:pic(p),parts:[...w],join:''})),'')},
 order(h,g){build(h,g,mix(U.order).slice(0,6).map(s=>({top:'',parts:s.split(' '),join:' '})),'sent')},
 clock(h,g){let score=0,t=60;const need=8;
@@ -56,7 +57,7 @@ function build(h,g,items,cls){let i=0;const show=()=>{if(i==items.length)return 
 
 function quiz(g,qs,done){let i=0,score=0;const show=()=>{const q=qs[i];g.innerHTML=prog(i,qs.length)+(q.top||media(q))+(q.q?`<p class="ask">${q.q}</p>`:'')+`<div class="opts">${mix(q.o.map((x,k)=>[x,k])).map(([x,k])=>`<button data-k="${k}">${x}</button>`).join('')}</div><p class="say" aria-live="polite"></p>`;
  const bs=g.querySelectorAll('.opts button');bs.forEach(b=>b.onclick=()=>{const ok=b.dataset.k==q.a;if(ok)score++;bs.forEach(x=>{x.disabled=true;if(x.dataset.k==q.a)x.className='ok'});if(!ok)b.className='no';
-  const s=$('.say');s.className='say '+(ok?'g':'r');s.innerHTML=(ok?'Correct!':'The green answer is correct.')+'<br><button id="nx" style="margin-top:8px">Next</button>';$('#nx').onclick=()=>++i<qs.length?show():done(score);$('#nx').focus({preventScroll:true});$('#nx').scrollIntoView({block:'nearest'})})};show()}
+  const s=$('.say');g.querySelector('.scene img')?.classList.add(ok?'hop':'shake');s.className='say '+(ok?'g':'r');s.innerHTML=(ok?'Correct!':'The green answer is correct.')+'<br><button id="nx" style="margin-top:8px">Next</button>';$('#nx').onclick=()=>++i<qs.length?show():done(score);$('#nx').focus({preventScroll:true});$('#nx').scrollIntoView({block:'nearest'})})};show()}
 
 const stars=n=>`<div class="stars">${[0,1,2].map(i=>pic('star',i<n?'':'lock')).join('')}</div>`;
 const LC=['#2A8A37','#0B7FB5','#7B2D8E'];

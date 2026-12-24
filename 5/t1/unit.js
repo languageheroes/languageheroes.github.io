@@ -12,8 +12,8 @@ mystery:{pics:1,q:'Where is the lost student from?',o:[['flag-ca','Canada'],['fl
  yes:'You’ve got it! She’s Aiko and she’s from Japan. She isn’t lost now. She’s with the heroes!',more:'Look! Mr Baker has got an old key for the heroes. Which door is it for?',no:'Look at the clues again. What is on the flag?'},
 audio:[],   // when the recordings are ready: ['audio/T1.1.mp3','Track T1.1','School clubs']
 videos:[],  // when the videos are ready: ['https://youtu.be/...','To be, a / an / the']
-words:[['chess','Chess Club'],['palette','Art Club'],['clapper','Film Club'],['herb','Environment Club'],['robot','Technology Club'],['masks','Drama Club'],['guitar','Music Club'],['microscope','Science Club'],['books','library'],['plate','canteen'],['phone','office'],['key','an old key'],['flag-tr','Türkiye'],['flag-gb','the UK'],['flag-jp','Japan'],['flag-br','Brazil'],['flag-ca','Canada'],['flag-az','Azerbaijan'],['flag-it','Italy'],['shh','Be quiet!'],['nophone','No phones!'],['hand','Raise your hand!']],
-spell:[['chess','chess'],['guitar','guitar'],['robot','robot'],['books','library'],['plate','canteen'],['phone','office'],['masks','drama'],['microscope','science'],['flag-jp','Japan'],['flag-br','Brazil'],['flag-ca','Canada'],['flag-it','Italy']],
+words:[['chess','Chess Club'],['palette','Art Club'],['clapper','Film Club'],['herb','Environment Club'],['robot','Technology Club'],['masks','Drama Club'],['guitar','Music Club'],['microscope','Science Club'],['key','an old key'],['flag-tr','Türkiye'],['flag-gb','the UK'],['flag-jp','Japan'],['flag-br','Brazil'],['flag-ca','Canada'],['flag-az','Azerbaijan'],['flag-it','Italy'],['shh','Be quiet!'],['nophone','No phones!']],
+spell:[['chess','chess'],['guitar','guitar'],['robot','robot'],['key','key'],['masks','drama'],['microscope','science'],['flag-jp','Japan'],['flag-br','Brazil'],['flag-ca','Canada'],['flag-it','Italy']],
 speed:[['___ is that girl? — She’s Aiko.','Who','What','Where'],['___ is the canteen? — It’s next to the gym.','Where','Who','What'],['___ is in your bag? — A book and a ball.','What','Where','Who'],['___ are you from? — I’m from Spain.','Where','Who','What'],['___ is your name? — I’m Tom.','What','Where','Who'],['___ is your coach? — Coach Davis.','Who','What','Where'],['It’s ___ interesting club.','an','a','are'],['Noah has got ___ camera.','a','an','is'],['She has got ___ orange bag.','an','a','am'],['There is a cat here. ___ cat is black.','The','A','An'],['I ___ in the Film Club.','am','is','are'],['Pedro ___ from Brazil.','is','are','am'],['We ___ a very good team.','are','is','am'],['My friends ___ late.','aren’t','isn’t','am not'],['Leo ___ in the library.','isn’t','aren’t','am not'],['You ___ run in the corridor.','mustn’t','aren’t','isn’t'],['Do you like ___?','drawing','draw','draws'],['___ touch the old door!','Don’t','Doesn’t','Isn’t'],['Does Ela like ___?','dancing','dances','dance'],['Can I ___ the club?','join','joins','joining']],
 order:['Where are you from?','I’m a new student here.','You mustn’t run in the corridor.','Do you like playing chess?','Don’t use your phone in class!','Who is your favourite teacher?','She isn’t in the Drama Club.','We can’t eat in the lab.','Does he like taking photos?','The canteen is next to the hall.'],
 reply:[
@@ -58,8 +58,8 @@ test:[
  {q:'You are new. You want to be in the Music Club. What do you say?',o:['Can I join the club?','Line up, please!','How do you spell it?'],a:0},
  {q:'Which one is NOT a rule?',o:['Be kind!','I’m in the hall.','You mustn’t eat here.'],a:1},
  {q:'Ela likes ___ and writing stories.',o:['reads','read','reading'],a:2},
- {q:'A: “Can I speak to the headteacher, please?”  B: “Yes. She’s in ___.”',o:['the office','a office','office'],a:0},
- {q:'Noah likes drama, ___ he doesn’t like wearing costumes.',o:['and','but','an'],a:1},
+ {q:'A: “Can I speak to the headteacher, please?”  B: “Yes. He’s in ___.”',o:['the office','a office','office'],a:0},
+ {q:'Tom likes drama, ___ he doesn’t like wearing costumes.',o:['and','but','an'],a:1},
  {q:'A: “___?”  B: “Yes, I do. I play with my grandad every weekend.”',o:['Are you a chess player','Where is the Chess Club','Do you like playing chess'],a:2}]}],
 write:[
 {name:'Rising Hero',q:[
