@@ -1,7 +1,7 @@
 // All content of the Theme 2 online page.
 window.UNIT={
 id:'lh5-t2',book:'Language Heroes 5',name:'Theme 2',title:'Classroom Life',
-open:['sofia-5', 'noah-7', 'emma-7', 'leo-3', 'ela-2'],props:['timetable', 'scissors', 'ruler', 'glue'], // cover:'open-t2' takes their place when the book's opening picture is ready
+open:['sofia-5', 'noah-7', 'emma-7', 'leo-3', 'ela-2'],props:['timetable', 'scissors', 'ruler', 'glue'],cover:'open-t2', // the book's opening picture
 intro:'It’s Friday, ten to two. Coach Davis runs to the bus and a sheet of paper falls from his bag. There’s a picture on it! Play five games, win five stars and find out: what is in the picture?',
 heroes:[
  {id:'noah',face:'noah-7',name:'Noah',power:'Eagle Eye',color:'#0B7FB5',game:'match',title:'Picture pairs',how:'Find the pictures and their words.',clue:'I can see only one thing in the picture. We don’t cut paper with it.'},

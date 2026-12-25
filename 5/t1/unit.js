@@ -1,7 +1,7 @@
 // All content of the Theme 1 online page.
 window.UNIT={
 id:'lh5-t1',book:'Language Heroes 5',name:'Theme 1',title:'School Life',
-open:['noah-2', 'ela-1', 'leo-1', 'emma-2', 'sofia-9'],props:['chess', 'palette', 'guitar', 'masks', 'microscope'], // cover:'open-t1' takes their place when the book's opening picture is ready
+open:['noah-2', 'ela-1', 'leo-1', 'emma-2', 'sofia-9'],props:['chess', 'palette', 'guitar', 'masks', 'microscope'],cover:'open-t1', // the book's opening picture
 intro:'Coach Davis counts the students. Twenty-three, twenty-four … One student isn’t here! She’s new and she’s lost. Play five games, win five stars and find out: where is she from?',
 heroes:[
  {id:'noah',face:'noah-9',name:'Noah',power:'Eagle Eye',color:'#0B7FB5',game:'match',title:'Picture pairs',how:'Find the pictures and their words.',clue:'I can see a small flag on her bag. It’s red and white.'},

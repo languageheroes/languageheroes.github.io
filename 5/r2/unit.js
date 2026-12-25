@@ -1,7 +1,7 @@
 // All content of the Revision 2 online page.
 window.UNIT={
 id:'lh5-r2',book:'Language Heroes 5',name:'Revision 2',title:'The Seaside Trip',
-open:['emma-9', 'leo-9', 'ela-9', 'sofia-1', 'noah-1'],props:['sun', 'boat', 'crab', 'beach'], // cover:'open-r2' takes their place when the book's opening picture is ready
+open:['emma-9', 'leo-9', 'ela-9', 'sofia-1', 'noah-1'],props:['sun', 'boat', 'crab', 'beach'],cover:'open-r2', // the book's opening picture
 intro:'The heroes are at Sandy Bay. Noah can see a plastic bag in the sea, and there’s an animal in it! Play five games, win five stars and find out: what animal is it?',
 heroes:[
  {id:'noah',face:'noah-2',name:'Noah',power:'Eagle Eye',color:'#0B7FB5',game:'match',title:'Picture pairs',how:'Find the pictures and their words.',clue:'I can see something green in the bag.'},
@@ -11,7 +11,7 @@ heroes:[
  {id:'sofia',face:'sofia-9',name:'Sofia',power:'Star Actor',color:'#B85C00',game:'reply',title:'What’s my line?',how:'Read the scene. Choose the best answer.',clue:'It’s got a hard shell on its back.'}],
 mystery:{pics:1,q:'What animal is in the bag?',o:[['octopus','an octopus'],['dolphin','a dolphin'],['turtle','a sea turtle'],['jellyfish','a jellyfish']],a:'turtle',end:'card',
  yes:'You’ve got it! It’s a sea turtle. The heroes and Dr Lee helped it. Now it’s back in the sea!',more:'Look! There’s a card in Ela’s bag: “Well done, Heroes! H.” Who is H?',no:'Look at the clues again. Which animal has got a shell?'},
-audio:[["audio/R2.1.mp3?v=160c2fbd", "Track R2.1", "Page 16, Exercise 2"], ["audio/R2.2.mp3?v=be1489d7", "Track R2.2", "Page 17, Exercise 1"], ["audio/R2.3.mp3?v=c7c12eaa", "Track R2.3", "Page 18, Exercise 1"], ["audio/R2.4.mp3?v=4b79b1bb", "Track R2.4", "Page 20, Exercises 2⁠–⁠4"], ["audio/R2.5.mp3?v=ba9dbed6", "Track R2.5", "Page 22, Exercise 1"], ["audio/R2.6.mp3?v=d01b9bb4", "Track R2.6", "Page 24, Exercise 1"], ["audio/R2.7.mp3?v=884bae0a", "Track R2.7", "Workbook, page 186, Exercise 9"]],   // when the recordings are ready: ['audio/R2.1.mp3','Track R2.1','Where are they?']
+audio:[["audio/R2.1.mp3?v=160c2fbd", "Track R2.1", "Page 16, Exercise 2"], ["audio/R2.2.mp3?v=be1489d7", "Track R2.2", "Page 17, Exercise 1"], ["audio/R2.3.mp3?v=c7c12eaa", "Track R2.3", "Page 18, Exercise 1"], ["audio/R2.4.mp3?v=4b79b1bb", "Track R2.4", "Page 20, Exercises 2⁠–⁠4"], ["audio/R2.5.mp3?v=87c83e9b", "Track R2.5", "Page 22, Exercise 1"], ["audio/R2.6.mp3?v=d01b9bb4", "Track R2.6", "Page 24, Exercise 1"], ["audio/R2.7.mp3?v=884bae0a", "Track R2.7", "Workbook, page 186, Exercise 9"]],   // when the recordings are ready: ['audio/R2.1.mp3','Track R2.1','Where are they?']
 videos:[["video1/", "Grammar video 1", "Past simple"], ["video2/", "Grammar video 2", "Superlatives, should and must"], ["comic/", "Comic video", "Page 24"]],  // filled by src/make-videos.py
 words:[['farmer','a farmer'],['doctor','a doctor'],['singer','a singer'],['police','a police officer'],['teacher','a teacher'],['firefighter','a firefighter'],['chef','a chef'],['octopus','an octopus'],['crab','a crab'],['dolphin','a dolphin'],['turtle','a sea turtle'],['jellyfish','a jellyfish'],['starfish','a starfish'],['broccoli','broccoli'],['chips','chips'],['chocolate','chocolate'],['egg','an egg'],['salad','green salad'],['burger','a hamburger'],['sweets','sweets'],['grapes','grapes'],['museum','a museum']],
 race:1,
