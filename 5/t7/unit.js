@@ -1,7 +1,7 @@
 // All content of the Theme 7 online page.
 window.UNIT={
 id:'lh5-t7',book:'Language Heroes 5',name:'Theme 7',title:'Life in Nature',
-open:['sofia-9','leo-1','emma-7','noah-2','ela-3'],props:['tent','torch','feather','butterfly'], // cover:'open-t7' takes their place when the book's opening picture is ready
+open:['sofia-9','leo-1','emma-7','noah-2','ela-3'],props:['tent','torch','feather','butterfly'],cover:'open-t7', // the book's opening picture
 intro:'The heroes are camping in a national park. “A wolf! A wolf!” shouts Noah. But there aren’t any wild wolves in England! Play five games, win five stars and find out: what is behind the bush?',
 heroes:[
  {id:'noah',face:'noah-2',name:'Noah',power:'Eagle Eye',color:'#0B7FB5',game:'match',title:'Picture pairs',how:'Find the pictures and their words.',clue:'It’s got four legs and a tail.'},
