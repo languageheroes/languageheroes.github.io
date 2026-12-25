@@ -86,3 +86,4 @@ input,textarea{font:400 18px Poppins;width:100%;padding:12px 14px;border:3px sol
 [data-photo]{mix-blend-mode:multiply}.pic[data-photo]{border-radius:0}.shot{display:block;max-height:250px;width:auto;margin:0 auto 14px;border-radius:6px;box-shadow:0 4px 14px #0003;transform:rotate(-1.5deg)}
 .opts.look button img:only-child{width:100%;height:auto;max-height:150px;object-fit:contain}.opts.look button:has(img:only-child){padding:6px}
 .top .books{margin-left:auto;display:flex;gap:6px}.top .books a{font:600 15px/1 Poppins,sans-serif;color:var(--p);padding:0 14px;border-radius:14px}.top .books [aria-current]{background:var(--p);color:#fff}
+.hero .wide{display:block;width:min(860px,calc(100% - 28px));height:auto;margin:20px auto 26px;border:8px solid #fff;border-radius:22px;box-shadow:0 8px 24px #0004}
