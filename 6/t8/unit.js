@@ -1,6 +1,6 @@
 // All content of the Book 6, Theme 8 online page (texts: Language_Heroes_6/Theme_8/icerik). will / won't, be going to, question tags; the book's secret is not told here.
 window.UNIT={
-id:'lh6-t8',book:'Language Heroes 6',name:'Theme 8',title:'Life in the Universe & Future',
+id:'lh6-t8',book:'Language Heroes 6',name:'Theme 8',title:'Life in the Universe & Future',cover:'open-t8',
 token:{pic:'lantern',one:'lantern',many:'lanterns'},
 open:['sofia-1','noah-9','emma-2','leo-7','ela-8'],props:['telescope','lantern','planet'],
 intro:'The stage in the school garden is nearly ready. But last night, the wind took something from the line over the stage! What was it? Play five games, light five lanterns and solve the mystery.',
