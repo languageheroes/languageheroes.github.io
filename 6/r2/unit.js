@@ -1,9 +1,9 @@
 // All content of the Book 6, Revision 2 online page (texts: Language_Heroes_6/Revision_2/icerik). Present and going to only; the past comes in Theme 5.
 window.UNIT={
-id:'lh6-r2',book:'Language Heroes 6',name:'Revision 2',title:'The Hidden Face',
+id:'lh6-r2',book:'Language Heroes 6',name:'Revision 2',title:'The Hidden Face',cover:'open-r2',
 token:{pic:'lantern',one:'lantern',many:'lanterns'},
 open:['noah-9','emma-2','ela-1','leo-8','sofia-9'],props:['sandwich','feather','boat'],
-intro:'The class is having a picnic on the beach at Sandy Bay. Somebody is watching the biggest sandwich from the castle tower … but it isn’t a person! Play five games, light five lanterns and solve the mystery.',
+intro:'Lunch in the canteen today, a picnic at Sandy Bay on Friday! At the picnic, somebody is watching the biggest sandwich from the castle tower … but it isn’t a person! Play five games, light five lanterns and solve the mystery.',
 heroes:[
  {id:'ela',face:'ela-9',name:'Ela',power:'Word Wizard',color:'#7B2D8E',game:'match',title:'Picture pairs',how:'Find the pictures and their words.',clue:'It’s an animal with wings. It’s bigger than an owl.'},
  {id:'sofia',face:'sofia-1',name:'Sofia',power:'Star Actor',color:'#B85C00',game:'spell',title:'Magic letters',how:'Tap the letters and spell the words.',clue:'It isn’t the most colourful animal here. Its feathers are brown.'},
