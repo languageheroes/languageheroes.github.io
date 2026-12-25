@@ -1,8 +1,8 @@
 // All content of the Theme 8 online page. THE SOLUTION OF THE BOOK (pp. 150, 158) MUST NOT APPEAR HERE.
 window.UNIT={
 id:'lh5-t8',book:'Language Heroes 5',name:'Theme 8',title:'Life in the Universe & Future',
-open:['leo-3','ela-1','noah-9','sofia-1','emma-8'],props:['planet','rocket','globe','moon'], // cover:'open-t8' takes their place when the book's opening picture is ready
-intro:'Class 5A are going to go on a night trip on Friday! Everybody has got a small bag. But Leo has got a very big suitcase, and he can’t carry it! Play five games, win five stars and find out: what is in Leo’s suitcase?',
+open:['leo-3','ela-1','noah-9','sofia-1','emma-8'],props:['planet','rocket','globe','moon'],cover:'open-t8', // the book's opening picture
+intro:'Class 5A are going to go on a night trip on Friday! Everybody is going to take a small bag. But Leo wants to take a very big suitcase, and he can’t carry it! Play five games, win five stars and find out: what is in Leo’s suitcase?',
 heroes:[
  {id:'noah',face:'noah-9',name:'Noah',power:'Eagle Eye',color:'#0B7FB5',game:'match',title:'Picture pairs',how:'Find the pictures and their words.',clue:'He isn’t going to look at the stars with it.'},
  {id:'ela',face:'ela-1',name:'Ela',power:'Word Wizard',color:'#7B2D8E',game:'spell',title:'Magic letters',how:'Tap the letters and spell the words.',clue:'He isn’t going to sleep in it.'},
