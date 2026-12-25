@@ -1,6 +1,6 @@
 .track{max-width:520px;text-align:center;padding-top:14px}
 .track .who{width:132px;height:132px;object-fit:cover;object-position:top;border-radius:50%;border:5px solid var(--c);background:#fff;margin:0 auto -34px;position:relative;z-index:1}
-.track .card{background:#fff;border:5px solid var(--c);border-radius:28px;padding:42px 18px 20px;box-shadow:0 6px 0 #0002;margin-bottom:18px;position:relative}
+.track .card{background:#fff;border:5px solid var(--c);border-radius:28px;padding:42px 18px 20px;box-shadow:0 6px 0 #0002;margin:0 auto 18px;max-width:none;width:auto;position:relative}
 .track .unit{color:var(--c);font:700 19px/1.2 Fredoka,sans-serif}.track h1{font-size:44px;color:var(--ink);margin:4px 0}.track .where{font-size:19px;font-weight:600;margin-bottom:14px}
 .track .big{font-size:30px;color:var(--c);margin-bottom:6px}
 .track .play{width:112px;height:112px;border-radius:50%;padding:0;margin:0 auto 10px;display:grid;place-items:center}
@@ -13,3 +13,4 @@
 /* pages behind the video QR codes */
 .video .topic{font-weight:600;font-size:1.15rem;margin:.2rem 0}.video video{width:100%;aspect-ratio:16/9;border-radius:14px;background:#000;display:block;margin-top:1rem}.video.has{max-width:860px;padding-top:20px}.video.has .card{padding-top:1.2rem}
 .video h1{font-size:clamp(30px,8.6vw,44px)}.video.has .card{max-width:none;width:100%}
+.track .who.icon{object-fit:contain;padding:22px}
