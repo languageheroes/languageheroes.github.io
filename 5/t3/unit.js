@@ -1,7 +1,7 @@
 // All content of the Theme 3 online page.
 window.UNIT={
 id:'lh5-t3',book:'Language Heroes 5',name:'Theme 3',title:'Personal Life',
-open:['sofia-3', 'leo-7', 'emma-8', 'noah-3', 'ela-3'],props:['hat', 'mic', 'necklace', 'jumper'], // cover:'open-t3' takes their place when the book's opening picture is ready
+open:['sofia-3', 'leo-7', 'emma-8', 'noah-3', 'ela-3'],props:['hat', 'mic', 'necklace', 'jumper'],cover:'open-t3', // the book's opening picture
 intro:'The talent show is tomorrow, but the hangers are empty! Where are the costumes? Play five games, win five stars and find the place.',
 heroes:[
  {id:'noah',face:'noah-8',name:'Noah',power:'Eagle Eye',color:'#0B7FB5',game:'match',title:'Picture pairs',how:'Find the pictures and their words.',clue:'Look at my photo! There’s a tall person with two big bags. The bags aren’t in the school now.'},

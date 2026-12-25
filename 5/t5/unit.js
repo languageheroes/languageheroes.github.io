@@ -1,7 +1,7 @@
 // All content of the Theme 5 online page.
 window.UNIT={
 id:'lh5-t5',book:'Language Heroes 5',name:'Theme 5',title:'Life in the Neighbourhood & City',
-open:['leo-4','noah-8','sofia-7','ela-8','emma-2'],props:['oldmap','castle','bridge','busstop'], // cover:'open-t5' takes their place when the book's opening picture is ready
+open:['leo-4','noah-8','sofia-7','ela-8','emma-2'],props:['oldmap','castle','bridge','busstop'],cover:'open-t5', // the book's opening picture
 intro:'The heroes are looking at the old map again. There’s a red star on it! But the city is big, and the star is very small. Play five games, win five stars and find out: which place is under the star?',
 heroes:[
  {id:'noah',face:'noah-8',name:'Noah',power:'Eagle Eye',color:'#0B7FB5',game:'match',title:'Picture pairs',how:'Find the pictures and their words.',clue:'There isn’t a clock on it.'},

@@ -1,7 +1,7 @@
 // All content of the Theme 6 online page.
 window.UNIT={
 id:'lh5-t6',book:'Language Heroes 5',name:'Theme 6',title:'Life in the World',
-open:['emma-9','ela-9','noah-9','leo-2','sofia-8'],props:['soup','taco','cake','menu'], // cover:'open-t6' takes their place when the book's opening picture is ready
+open:['emma-9','ela-9','noah-9','leo-2','sofia-8'],props:['soup','taco','cake','menu'],cover:'open-t6', // the book's opening picture
 intro:'It’s the Food Festival! Ela’s dad is making soup for a hundred people. But one box is empty! Play five games, win five stars and find out: what does he need?',
 heroes:[
  {id:'noah',face:'noah-9',name:'Noah',power:'Eagle Eye',color:'#0B7FB5',game:'match',title:'Picture pairs',how:'Find the pictures and their words.',clue:'He’s got a lot of onions. He doesn’t need more.'},
