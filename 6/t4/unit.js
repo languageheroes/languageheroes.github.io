@@ -1,6 +1,6 @@
 // All content of the Book 6, Theme 4 online page (texts: Language_Heroes_6/Theme_4/icerik). Present only; the past comes in Theme 5.
 window.UNIT={
-id:'lh6-t4',book:'Language Heroes 6',name:'Theme 4',title:'The House on Wheels',
+id:'lh6-t4',book:'Language Heroes 6',name:'Theme 4',title:'Family Life',cover:'open-t4',
 token:{pic:'lantern',one:'lantern',many:'lanterns'},
 open:['ela-8','leo-9','emma-7','noah-2','sofia-1'],props:['bus','key','house'],
 intro:'It’s Family Job Day! Five guests are on the list, but the last name is wet and nobody can read it. Who is the surprise guest? Play five games, light five lanterns and solve the mystery.',
@@ -12,7 +12,7 @@ heroes:[
  {id:'sofia',face:'sofia-7',name:'Sofia',power:'Star Actor',color:'#B85C00',game:'reply',title:'What’s my line?',how:'Read the scene. Choose the best answer.',clue:'This person is coming on Friday in a big green tractor!'}],
 mystery:{q:'Who is the surprise guest on Job Day?',pics:1,o:[['pilot','a pilot',''],['chef','a cook',''],['farmer','a farmer',''],['lawyer','a judge','']],a:'farmer',end:'tractor',
  yes:'You’ve got it! It’s a farmer, and there’s fresh milk for the whole class.',more:'But look: there’s a brown feather on the tractor seat. Who is travelling with the farmer?',no:'Look at the clues again. Who works outside with animals and plants?'},
-audio:[],
+audio:[["audio/T4.1.mp3?v=0fdc3104", "Track T4.1", "Page 85, Exercise 1"], ["audio/T4.2.mp3?v=b54dc28a", "Track T4.2", "Page 86, Exercise 1"], ["audio/T4.3.mp3?v=b4e77a61", "Track T4.3", "Page 88, Exercise 1 and Say It"], ["audio/T4.4.mp3?v=b205d7fc", "Track T4.4", "Page 89, Exercises 2⁠–⁠4"], ["audio/T4.5.mp3?v=6a1315e0", "Track T4.5", "Page 90, Exercise 1"], ["audio/T4.6.mp3?v=02b10b80", "Track T4.6", "Pages 92⁠–⁠93, Exercise 2"], ["audio/T4.7.mp3?v=26e92771", "Track T4.7", "Page 94, Exercise 1"], ["audio/T4.8.mp3?v=657e7a2a", "Track T4.8", "Page 97, Exercise 1, Song"], ["audio/T4.9.mp3?v=3c6757d7", "Track T4.9", "Page 98, Exercise 1"], ["audio/T4.10.mp3?v=8d5ea857", "Track T4.10", "Workbook, page 202, Exercise 9"]],
 videos:[],
 words:[['pilot','a pilot'],['chef','a cook'],['painter','a painter'],['engineer','an engineer'],['detective','a detective'],['scientist','a scientist'],['farmer','a farmer'],['mechanic','a mechanic'],['police','a police officer'],['curtains','curtains'],['carpet','a carpet'],['pillow','a pillow'],['towel','a towel'],['sink','a sink'],['fridge','a refrigerator'],['shower','a shower'],['mirror','a mirror'],['bookshelf','a bookshelf'],['bin','a bin'],['key','a key'],['flats','a flat'],['stairs','stairs'],['bulb','a light'],['camper','a home on wheels']],
 race:1,

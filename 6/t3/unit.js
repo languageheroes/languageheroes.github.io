@@ -1,6 +1,6 @@
 // All content of the Book 6, Theme 3 online page (texts: Language_Heroes_6/Theme_3/icerik). Present only; the past comes in Theme 5.
 window.UNIT={
-id:'lh6-t3',book:'Language Heroes 6',name:'Theme 3',title:'Whose Is This?',
+id:'lh6-t3',book:'Language Heroes 6',name:'Theme 3',title:'Personal Life',cover:'open-t3',
 token:{pic:'lantern',one:'lantern',many:'lanterns'},
 open:['leo-3','ela-1','sofia-7','noah-9','emma-8'],props:['necklace','trainers','key'],
 intro:'There’s a green bag in the lost property box. It hasn’t got a name on it! Whose is it? Play five games, light five lanterns and find the owner.',
@@ -12,7 +12,7 @@ heroes:[
  {id:'noah',face:'noah-3',name:'Noah',power:'Eagle Eye',color:'#0B7FB5',game:'reply',title:'What’s my line?',how:'Read the scene. Choose the best answer.',clue:'The owner sees small things that other people don’t see.'}],
 mystery:{q:'Whose is the green bag?',o:[['emma-1','Emma','the musician'],['leo-1','Leo','the sportsman'],['ela-8','Ela','the writer'],['noah-1','Noah','the photographer']],a:'noah-1',end:'camera',
  yes:'You’ve got it! It’s Noah’s bag. He’s so happy to have it back!',more:'But there’s a photo of the very long glove in it, too. Whose glove is it?',no:'Look at the clues again. Who isn’t a writer, and whose family is from France?'},
-audio:[],
+audio:[["audio/T3.1.mp3?v=578502f1", "Track T3.1", "Page 67, Exercise 1"], ["audio/T3.2.mp3?v=7381d737", "Track T3.2", "Page 68, Exercise 1"], ["audio/T3.3.mp3?v=c9ba5f86", "Track T3.3", "Page 70, Exercise 1 and Say It"], ["audio/T3.4.mp3?v=bba0eebc", "Track T3.4", "Page 71, Exercises 2⁠–⁠4"], ["audio/T3.5.mp3?v=e0503576", "Track T3.5", "Page 72, Exercise 1"], ["audio/T3.6.mp3?v=89798f19", "Track T3.6", "Pages 74⁠–⁠75, Exercise 2"], ["audio/T3.7.mp3?v=a4791541", "Track T3.7", "Page 76, Exercise 1"], ["audio/T3.8.mp3?v=bc6d3946", "Track T3.8", "Page 79, Exercise 1, Song"], ["audio/T3.9.mp3?v=f8327598", "Track T3.9", "Page 80, Exercise 1"], ["audio/T3.10.mp3?v=d309e73c", "Track T3.10", "Workbook, page 198, Exercise 9"]],
 videos:[],
 words:[['necklace','a necklace'],['bracelet','a bracelet'],['purse','a purse'],['wallet','a wallet'],['swimsuit','a swimsuit'],['trainers','trainers'],['socks','socks'],['gloves','gloves'],['cap','a cap'],['ring','a ring'],['jeans','jeans'],['dress','a dress'],['skirt','a skirt'],['tie','a tie'],['crown','a crown'],['watch','a watch'],['glasses','glasses'],['key','a key'],['leg','a leg'],['heart','a heart'],['foot','a foot'],['umbrella','an umbrella'],['handbag','a handbag'],['bottle','a water bottle']],
 race:1,

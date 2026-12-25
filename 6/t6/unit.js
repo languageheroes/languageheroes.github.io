@@ -1,6 +1,6 @@
 // All content of the Book 6, Theme 6 online page (texts: Language_Heroes_6/Theme_6/icerik). Past only with was / were and regular -ed verbs; irregular verbs come in Theme 7.
 window.UNIT={
-id:'lh6-t6',book:'Language Heroes 6',name:'Theme 6',title:'Messages from the World',
+id:'lh6-t6',book:'Language Heroes 6',name:'Theme 6',title:'Life in the World',cover:'open-t6',
 token:{pic:'lantern',one:'lantern',many:'lanterns'},
 open:['noah-7','sofia-2','ela-3','emma-9','leo-2'],props:['globe','dumpling','envelope'],
 intro:'A parcel arrived at the Media Club this morning. The rain washed the address away! Which country is it from? Play five games, light five lanterns and solve the mystery.',
@@ -12,7 +12,7 @@ heroes:[
  {id:'sofia',face:'sofia-9',name:'Sofia',power:'Star Actor',color:'#B85C00',game:'reply',title:'What’s my line?',how:'Read the scene. Choose the best answer.',clue:'The capital is Copenhagen, the home of the Little Mermaid.'}],
 mystery:{q:'Which country is the parcel from?',pics:1,o:[['flag-es','Spain',''],['flag-dk','Denmark',''],['flag-gr','Greece',''],['flag-in','India','']],a:'flag-dk',end:'envelope',
  yes:'You’ve got it! It’s from a school in Denmark. There are thirty drawings and a big “Thank you!” in it.',more:'In every drawing, there is a tall person with a blue scarf. Who helped at that school?',no:'Look at the clues again. Look at the colours of the flags, too.'},
-audio:[],
+audio:[["audio/T6.1.mp3?v=f5a2260f", "Track T6.1", "Page 123, Exercise 1"], ["audio/T6.2.mp3?v=7e06642a", "Track T6.2", "Page 124, Exercise 1"], ["audio/T6.3.mp3?v=f2ce24c7", "Track T6.3", "Page 126, Exercise 1 and Say It"], ["audio/T6.4.mp3?v=74ab9849", "Track T6.4", "Page 127, Exercises 2⁠–⁠4"], ["audio/T6.5.mp3?v=264ba2d6", "Track T6.5", "Page 128, Exercise 1"], ["audio/T6.6.mp3?v=2c259d55", "Track T6.6", "Pages 130⁠–⁠131, Exercise 2"], ["audio/T6.7.mp3?v=d59d5b25", "Track T6.7", "Page 132, Exercise 1"], ["audio/T6.8.mp3?v=f6e534fb", "Track T6.8", "Page 135, Exercise 1, Song"], ["audio/T6.9.mp3?v=cc0f8a83", "Track T6.9", "Page 136, Exercise 1"], ["audio/T6.10.mp3?v=28e23d73", "Track T6.10", "Workbook, page 210, Exercise 9"]],
 videos:[],
 words:[['flag-es','Spain'],['flag-dk','Denmark'],['flag-se','Sweden'],['flag-pl','Poland'],['flag-gr','Greece'],['flag-in','India'],['flag-nl','the Netherlands'],['flag-at','Austria'],['flag-be','Belgium'],['flag-it','Italy'],['flag-de','Germany'],['flag-fr','France'],['dumpling','dumplings'],['curry','a curry'],['chilli','a chilli'],['noodles','noodles'],['lemon','a sour lemon'],['cake','a dessert'],['chips','fries'],['cheese','cheese'],['fork','a knife and fork'],['wheel','a big wheel'],['suitcase','a suitcase'],['chocolate','chocolate']],
 race:1,

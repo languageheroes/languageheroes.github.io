@@ -1,6 +1,6 @@
 // All content of the Book 6, Theme 5 online page (texts: Language_Heroes_6/Theme_5/icerik). Past only with was / were and there was / were; other past verbs come in Theme 6.
 window.UNIT={
-id:'lh6-t5',book:'Language Heroes 6',name:'Theme 5',title:'The Big Concert',
+id:'lh6-t5',book:'Language Heroes 6',name:'Theme 5',title:'Life in the Neighbourhood & City',cover:'open-t5',
 token:{pic:'lantern',one:'lantern',many:'lanterns'},
 open:['emma-9','ela-2','sofia-8','leo-7','noah-3'],props:['ticket','guitar','tram'],
 intro:'The big blue lantern of the band was in the van this morning. Now it isn’t there! Somebody has got a photo of it, but where was it? Play five games, light five lanterns and solve the mystery.',
@@ -12,7 +12,7 @@ heroes:[
  {id:'ela',face:'ela-9',name:'Ela',power:'Word Wizard',color:'#7B2D8E',game:'reply',title:'What’s my line?',how:'Read the scene. Choose the best answer.',clue:'It runs on rails in the middle of the street. Mr Khan always takes it to work.'}],
 mystery:{q:'Where was the blue lantern?',pics:1,o:[['ferry','on a ferry',''],['truck','in a lorry',''],['motorcycle','on a motorcycle',''],['tram','on a tram','']],a:'tram',end:'lantern',
  yes:'You’ve got it! It was on the tram, under Mr Khan’s seat. The band is so happy!',more:'But there was a ticket inside the lantern, and it is 25 years old. Whose ticket was it?',no:'Look at the clues again. It wasn’t on the water, and it was in the street.'},
-audio:[],
+audio:[["audio/T5.1.mp3?v=bc2a4ac2", "Track T5.1", "Page 105, Exercise 1"], ["audio/T5.2.mp3?v=40600202", "Track T5.2", "Page 106, Exercise 1"], ["audio/T5.3.mp3?v=3479b57c", "Track T5.3", "Page 108, Exercise 1 and Say It"], ["audio/T5.4.mp3?v=20ad8fc4", "Track T5.4", "Page 109, Exercises 2⁠–⁠4"], ["audio/T5.5.mp3?v=63922c32", "Track T5.5", "Page 110, Exercise 1"], ["audio/T5.6.mp3?v=b9cb9e6a", "Track T5.6", "Pages 112⁠–⁠113, Exercise 2"], ["audio/T5.7.mp3?v=28d8cf8c", "Track T5.7", "Page 114, Exercise 1"], ["audio/T5.8.mp3?v=699fd93e", "Track T5.8", "Page 117, Exercise 1, Song"], ["audio/T5.9.mp3?v=cab359b0", "Track T5.9", "Page 118, Exercise 1"], ["audio/T5.10.mp3?v=3c253783", "Track T5.10", "Workbook, page 206, Exercise 9"]],
 videos:[],
 words:[['tram','a tram'],['truck','a lorry'],['motorcycle','a motorcycle'],['ship','a ship'],['camper','a van'],['metro','the underground'],['stopsign','a sign'],['petrol','petrol'],['lights','traffic lights'],['taxi','a taxi'],['train','a train'],['helicopter','a helicopter'],['bridge','a bridge'],['ticket','a ticket'],['guitar','a guitar'],['violin','a violin'],['drum','drums'],['trumpet','a trumpet'],['clap','an audience'],['stadium','a stadium'],['stormy','stormy weather'],['foggy','foggy weather'],['skateboard','a skateboard'],['link','a link']],
 race:1,

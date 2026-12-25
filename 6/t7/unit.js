@@ -1,6 +1,6 @@
 // All content of the Book 6, Theme 7 online page (texts: Language_Heroes_6/Theme_7/icerik). Irregular past, must / mustn't / have to / don't have to.
 window.UNIT={
-id:'lh6-t7',book:'Language Heroes 6',name:'Theme 7',title:'No Signal',
+id:'lh6-t7',book:'Language Heroes 6',name:'Theme 7',title:'Life in Nature',cover:'open-t7',
 token:{pic:'lantern',one:'lantern',many:'lanterns'},
 open:['leo-3','ela-9','noah-8','sofia-7','emma-6'],props:['tent','compass','owl'],
 intro:'Three days in the forest, and no phones! Last night, somebody took Leo’s left boot from his tent. Play five games, light five lanterns and solve the mystery.',
@@ -12,7 +12,7 @@ heroes:[
  {id:'sofia',face:'sofia-3',name:'Sofia',power:'Star Actor',color:'#B85C00',game:'reply',title:'What’s my line?',how:'Read the scene. Choose the best answer.',clue:'I saw its tail! It was long and orange, and the end was white.'}],
 mystery:{q:'Who took the boot?',pics:1,o:[['owl','an owl',''],['squirrel','a squirrel',''],['fox','a fox',''],['hedgehog','a hedgehog','']],a:'fox',end:'hikingboot',
  yes:'You’ve got it! It was a mother fox. She took the boot home, and her babies played with it all night.',more:'But this morning, the boot was back in front of the tent. It was clean, and there was a small paper in it: “Look after them.” Who was in the forest last night?',no:'Look at the clues again. Think about the size and the tail, too.'},
-audio:[],
+audio:[["audio/T7.1.mp3?v=afabd457", "Track T7.1", "Page 143, Exercise 1"], ["audio/T7.2.mp3?v=9e1d8c68", "Track T7.2", "Page 144, Exercise 1"], ["audio/T7.3.mp3?v=43b73310", "Track T7.3", "Page 146, Exercise 1 and Say It"], ["audio/T7.4.mp3?v=0b7ccdb7", "Track T7.4", "Page 147, Exercises 2⁠–⁠4"], ["audio/T7.5.mp3?v=6ba2786e", "Track T7.5", "Page 148, Exercise 1"], ["audio/T7.6.mp3?v=d6a549af", "Track T7.6", "Pages 150⁠–⁠151, Exercise 2"], ["audio/T7.7.mp3?v=ce908ace", "Track T7.7", "Page 152, Exercise 1"], ["audio/T7.8.mp3?v=8460b2e5", "Track T7.8", "Page 155, Exercise 1, Song"], ["audio/T7.9.mp3?v=8a6fc118", "Track T7.9", "Page 156, Exercise 1"], ["audio/T7.10.mp3?v=152cc478", "Track T7.10", "Workbook, page 214, Exercise 9"]],
 videos:[],
 words:[['climbing','climbing'],['rafting','rafting'],['sailing','sailing'],['snowboard','snowboarding'],['cycling','mountain biking'],['fishing','fishing'],['tent','camping'],['hikingboot','a hiking boot'],['fire','a fire'],['factory','a factory'],['bottle','a plastic bottle'],['litterbin','a litter bin'],['recycle','recycle'],['seedling','a young plant'],['rose','a rose'],['woodlog','wood'],['compass','a compass'],['nest','a nest'],['hedgehog','a hedgehog'],['fox','a fox'],['bear','a bear'],['deer','a deer'],['helmet','a helmet'],['torch','a torch']],
 race:1,

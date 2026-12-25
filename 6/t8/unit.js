@@ -1,6 +1,6 @@
 // All content of the Book 6, Theme 8 online page (texts: Language_Heroes_6/Theme_8/icerik). will / won't, be going to, question tags; the book's secret is not told here.
 window.UNIT={
-id:'lh6-t8',book:'Language Heroes 6',name:'Theme 8',title:'The Concert under the Stars',
+id:'lh6-t8',book:'Language Heroes 6',name:'Theme 8',title:'Life in the Universe & Future',
 token:{pic:'lantern',one:'lantern',many:'lanterns'},
 open:['sofia-1','noah-9','emma-2','leo-7','ela-8'],props:['telescope','lantern','planet'],
 intro:'The stage in the school garden is nearly ready. But last night, the wind took something from the line over the stage! What was it? Play five games, light five lanterns and solve the mystery.',
@@ -12,7 +12,7 @@ heroes:[
  {id:'sofia',face:'sofia-2',name:'Sofia',power:'Star Actor',color:'#B85C00',game:'reply',title:'What’s my line?',how:'Read the scene. Choose the best answer.',clue:'The dust on it is red. Maybe people will live there one day!'}],
 mystery:{q:'What did the wind take?',pics:1,o:[['planet','Saturn',''],['globe','Earth',''],['mars','Mars',''],['comet','a comet','']],a:'mars',end:'telescope',
  yes:'You’ve got it! It was the paper Mars. Leo found it in his soup pot! He’s going to paint it red again.',more:'The paper planets will shine over the stage tonight. But look at the sky: dark clouds are coming. Will there be a concert?',no:'Look at the clues again. Think about the moons and the colour, too.'},
-audio:[],
+audio:[["audio/T8.1.mp3?v=fc628470", "Track T8.1", "Page 161, Exercise 1"], ["audio/T8.2.mp3?v=7522ffeb", "Track T8.2", "Page 162, Exercise 1"], ["audio/T8.3.mp3?v=1deaaf08", "Track T8.3", "Page 164, Exercise 1 and Say It"], ["audio/T8.4.mp3?v=90b9afe4", "Track T8.4", "Page 165, Exercises 2⁠–⁠4"], ["audio/T8.5.mp3?v=0e8123c8", "Track T8.5", "Page 166, Exercise 1"], ["audio/T8.6.mp3?v=4635387b", "Track T8.6", "Pages 168⁠–⁠169, Exercise 2"], ["audio/T8.7.mp3?v=22832830", "Track T8.7", "Page 170, Exercise 1"], ["audio/T8.8.mp3?v=5725f2bc", "Track T8.8", "Page 173, Exercise 1, Song"], ["audio/T8.9.mp3?v=04e2f585", "Track T8.9", "Page 174, Exercise 1"], ["audio/T8.10.mp3?v=21fd431c", "Track T8.10", "Workbook, page 218, Exercise 9"]],
 videos:[],
 words:[['mars','Mars'],['globe','Earth'],['planet','Saturn'],['sun','the Sun'],['moon','the Moon'],['rocket','a rocket'],['satellite','a satellite'],['telescope','a telescope'],['astronaut','an astronaut'],['galaxy','a galaxy'],['comet','a comet'],['lightning','lightning'],['tornado','a tornado'],['flood','a flood'],['drought','a drought'],['snowcloud','snow'],['raincloud','rain'],['thermometer','the temperature'],['robot','a robot'],['crystalball','the future'],['lantern','a lantern'],['umbrella','an umbrella'],['guitar','a guitar'],['dish','a satellite dish']],
 race:1,

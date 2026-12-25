@@ -1,6 +1,6 @@
 // All content of the Book 6, Revision 1 online page (texts: Language_Heroes_6/Revision_1/icerik). Present forms only; the past comes in Theme 5.
 window.UNIT={
-id:'lh6-r1',book:'Language Heroes 6',name:'Revision 1',title:'The New Boy',
+id:'lh6-r1',book:'Language Heroes 6',name:'Revision 1',title:'The New Boy',cover:'open-r1',
 token:{pic:'lantern',one:'lantern',many:'lanterns'},
 open:['emma-1','sofia-8','leo-9','ela-7','noah-1'],props:['headphones','key','camera'],
 intro:'It’s the first week of the new school year. There’s an old suitcase on the stairs, but there isn’t a name on it! Play five games, light five lanterns and solve the mystery.',

@@ -1,6 +1,6 @@
 // All content of the Book 6, Theme 2 online page (texts: Language_Heroes_6/Theme_2/icerik). Present only; the past comes in Theme 5.
 window.UNIT={
-id:'lh6-t2',book:'Language Heroes 6',name:'Theme 2',title:'347 Followers',
+id:'lh6-t2',book:'Language Heroes 6',name:'Theme 2',title:'Classroom Life',cover:'open-t2',
 token:{pic:'lantern',one:'lantern',many:'lanterns'},
 open:['ela-9','leo-3','noah-7','sofia-8','emma-2'],props:['lock','books','num412'],
 intro:'There’s a small box on Ms Johnson’s desk. It has got a lock with three numbers, and the class can’t open it! Play five games, light five lanterns and find the right number.',
@@ -12,7 +12,7 @@ heroes:[
  {id:'sofia',face:'sofia-7',name:'Sofia',power:'Star Actor',color:'#B85C00',game:'reply',title:'What’s my line?',how:'Read the scene. Choose the best answer.',clue:'The Media Club has got this many followers after Leo’s green soup song.'}],
 mystery:{q:'Which number opens the box?',pics:1,o:[['num214','two hundred and fourteen',''],['num241','two hundred and forty-one',''],['num412','four hundred and twelve',''],['num421','four hundred and twenty-one','']],a:'num412',end:'lock',
  yes:'Click! It’s four hundred and twelve, and the box is open. It’s full of new pencils for the class!',more:'Now take away four hundred. A is one, B is two … Which letter is number twelve?',no:'Look at the clues again. Start with the biggest and the smallest number.'},
-audio:[],
+audio:[["audio/T2.1.mp3?v=689be3b5", "Track T2.1", "Page 47, Exercise 1"], ["audio/T2.2.mp3?v=37334536", "Track T2.2", "Page 48, Exercise 1"], ["audio/T2.3.mp3?v=f521555b", "Track T2.3", "Page 50, Exercise 1 and Say It"], ["audio/T2.4.mp3?v=b3c7be74", "Track T2.4", "Page 51, Exercises 2⁠–⁠4"], ["audio/T2.5.mp3?v=0caf3489", "Track T2.5", "Page 52, Exercise 1"], ["audio/T2.6.mp3?v=3b5c3caa", "Track T2.6", "Pages 54⁠–⁠55, Exercise 2"], ["audio/T2.7.mp3?v=ff1865de", "Track T2.7", "Page 56, Exercise 1"], ["audio/T2.8.mp3?v=0a0271b8", "Track T2.8", "Page 59, Exercise 1, Song"], ["audio/T2.9.mp3?v=2ad8b5ac", "Track T2.9", "Page 60, Exercise 1"], ["audio/T2.10.mp3?v=10d72167", "Track T2.10", "Workbook, page 194, Exercise 9"]],
 videos:[],
 words:[['books','read a book'],['megaphone','read aloud'],['shh','read silently'],['recycle','recycle paper'],['group','work in groups'],['sofa','have a rest'],['computer','do research'],['jog','do exercise'],['notebook','write a diary'],['calculator','count'],['tick','full marks'],['toothbrush','brush your teeth'],['brain','your memory'],['hourglass','time'],['lock','a secret'],['memo','take notes'],['dictionary','a dictionary'],['timetable','a timetable'],['testtube','an experiment'],['num412','a number'],['mirror','a mirror'],['bus','take the bus'],['headphones','headphones'],['bed','sleep well']],
 race:1,

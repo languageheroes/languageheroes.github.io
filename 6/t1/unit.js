@@ -1,6 +1,6 @@
 // All content of the Book 6, Theme 1 online page (texts: Language_Heroes_6/Theme_1/icerik). Present and going to only; the past comes in Theme 5.
 window.UNIT={
-id:'lh6-t1',book:'Language Heroes 6',name:'Theme 1',title:'The Media Club',
+id:'lh6-t1',book:'Language Heroes 6',name:'Theme 1',title:'School Life',cover:'open-t1',
 token:{pic:'lantern',one:'lantern',many:'lanterns'},
 open:['sofia-9','noah-7','ela-8','emma-1','leo-8'],props:['mic','flag-tr','clapper'],
 intro:'International Day is on Friday, and there is something big under a red cloth on the stage. Nobody can look before the ceremony! Play five games, light five lanterns and solve the mystery.',
@@ -12,7 +12,7 @@ heroes:[
  {id:'noah',face:'noah-9',name:'Noah',power:'Eagle Eye',color:'#0B7FB5',game:'reply',title:'What’s my line?',how:'Read the scene. Choose the best answer.',clue:'You play it with two sticks. Boom, boom!'}],
 mystery:{q:'What is under the red cloth?',pics:1,o:[['cake','a big cake',''],['drum','a drum',''],['guitar','a guitar',''],['computer','a computer','']],a:'drum',end:'drum',
  yes:'You’ve got it! It’s a drum for the International Day parade. Boom!',more:'But look: there’s a brown feather on it. Which bird always visits this school?',no:'Look at the clues again. It’s round, and you can hear it in a parade.'},
-audio:[],
+audio:[["audio/T1.1.mp3?v=5fed5bf7", "Track T1.1", "Page 29, Exercise 1"], ["audio/T1.2.mp3?v=8fc96f31", "Track T1.2", "Page 30, Exercise 1"], ["audio/T1.3.mp3?v=feaf0d97", "Track T1.3", "Page 32, Exercise 1 and Say It"], ["audio/T1.4.mp3?v=790cf79b", "Track T1.4", "Page 33, Exercises 2⁠–⁠4"], ["audio/T1.5.mp3?v=9bcaa902", "Track T1.5", "Page 34, Exercise 1"], ["audio/T1.6.mp3?v=cbfcfe34", "Track T1.6", "Pages 36⁠–⁠37, Exercise 2"], ["audio/T1.7.mp3?v=eccbcacd", "Track T1.7", "Page 38, Exercise 1"], ["audio/T1.8.mp3?v=9e5b4704", "Track T1.8", "Page 41, Exercise 1, Song"], ["audio/T1.9.mp3?v=c36100c2", "Track T1.9", "Page 42, Exercise 1"], ["audio/T1.10.mp3?v=9135d330", "Track T1.10", "Workbook, page 190, Exercise 9"]],
 videos:[],
 words:[['flag-tr','a flag'],['mic','a microphone'],['flowers','flowers'],['greetcard','a card'],['gift','a present'],['party','a celebration'],['circus','a festival'],['poem','a poem'],['drum','a drum'],['notes','a song'],['hand','a volunteer'],['team','a team'],['memo','instructions'],['camera','a camera'],['clapper','a film'],['bulb','a light'],['calendar','a date'],['masks','a show'],['mirror','a mirror'],['megaphone','an announcement'],['shoe','a shoe'],['carrot','a carrot'],['school','a school'],['chair','a chair']],
 race:1,
