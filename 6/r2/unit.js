@@ -13,7 +13,7 @@ heroes:[
 mystery:{q:'Who is watching the picnic?',pics:1,o:[['parrot','the parrot',''],['owl','the owl',''],['eagle6','the eagle',''],['duck','the duck','']],a:'eagle6',end:'feather',
  yes:'You’ve got it! It’s the eagle. The hungry birds are flying away, and the sandwich is safe.',more:'But listen: Kai is saying “Good girl!” Does he know this eagle?',no:'Look at the clues again. It’s big and brown, and it flies in the day.'},
 audio:[["audio/R2.1.mp3?v=73bc6377", "Track R2.1", "Page 16, Exercise 2"], ["audio/R2.2.mp3?v=2b364036", "Track R2.2", "Page 17, Exercise 1"], ["audio/R2.3.mp3?v=b4e8e6ea", "Track R2.3", "Page 18, Exercise 1"], ["audio/R2.4.mp3?v=c3ebd563", "Track R2.4", "Page 20, Exercises 2⁠–⁠4"], ["audio/R2.5.mp3?v=6110e7a0", "Track R2.5", "Page 22, Exercise 1"], ["audio/R2.6.mp3?v=0e8a7050", "Track R2.6", "Page 24, Exercise 1"], ["audio/R2.7.mp3?v=8f3f4112", "Track R2.7", "Workbook, page 186, Exercise 9"]],
-videos:[],
+videos:[["video1/", "Grammar video 1", "Comparatives and superlatives"], ["video2/", "Grammar video 2", "Be going to"]],
 words:[['bottle','a bottle of water'],['salad','a bowl of salad'],['soupbowl','a bowl of soup'],['pizza','a slice of pizza'],['cake','a slice of cake'],['cupofTea','a cup of tea'],['bread','a loaf of bread'],['chocolate','a bar of chocolate'],['crispbag','a packet of crisps'],['milk','a glass of milk'],['elephant','an elephant'],['cheetah','a cheetah'],['parrot','a parrot'],['lion','a lion'],['owl','an owl'],['monkey','a monkey'],['bear','a bear'],['giraffe','a giraffe'],['deer','a deer'],['woods','a forest'],['desert','a desert'],['museum','a museum'],['castle','a castle'],['tent','a campsite']],
 race:1,
 talk:{

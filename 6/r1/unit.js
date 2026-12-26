@@ -13,7 +13,7 @@ heroes:[
 mystery:{q:'Whose is the old suitcase?',o:[['kai','Kai','new student'],['hart','Mr Hart','Media and Music teacher'],['davis','Coach Davis','P.E. teacher'],['baker','Mr Baker','school caretaker']],a:'hart',
  yes:'You’ve got it! It’s Mr Hart’s suitcase. There’s only music in it.',more:'But look: he’s got a very old photo, too. Who are the people in it?',no:'Look at the clues again. Who is new, and who is a teacher?'},
 audio:[["audio/R1.1.mp3?v=68df09a4", "Track R1.1", "Page 6, Exercise 2"], ["audio/R1.2.mp3?v=578159fd", "Track R1.2", "Page 7, Exercise 1"], ["audio/R1.3.mp3?v=a332f67f", "Track R1.3", "Page 8, Exercise 1"], ["audio/R1.4.mp3?v=368edfe0", "Track R1.4", "Page 10, Exercises 2⁠–⁠4"], ["audio/R1.5.mp3?v=8f9405fa", "Track R1.5", "Page 12, Exercise 1"], ["audio/R1.6.mp3?v=f22354a8", "Track R1.6", "Page 14, Exercise 1"], ["audio/R1.7.mp3?v=e4f990c7", "Track R1.7", "Workbook, page 182, Exercise 9"]],
-videos:[],
+videos:[["video1/", "Grammar video 1", "Present simple and present progressive"], ["video2/", "Grammar video 2", "Has got, there is / are, must / mustn’t"]],
 words:[['chess','a chess club'],['microscope','a science lab'],['plate','a canteen'],['noticeboard','a noticeboard'],['goal','a sports field'],['keyboard','a music room'],['books','a library'],['masks','a drama club'],['camera','a photography club'],['umbrella','an umbrella'],['sunglasses','sunglasses'],['gloves','gloves'],['cap','a cap'],['hoodie','a hoodie'],['trainers','trainers'],['scarf','a scarf'],['necklace','a necklace'],['handbag','a handbag'],['headphones','headphones'],['mic','a microphone'],['key','a key'],['map','a map']],
 race:1,
 talk:{
