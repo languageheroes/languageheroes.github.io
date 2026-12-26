@@ -18,10 +18,11 @@ const D={
  gap:q=>{const w=width(q.i);return(q.box?box(q.box):'')+(q.table?table(q.table):'')+(q.ex?`<p class="ex"><b>Example:</b> ${q.ex}</p>`:'')+ol(q.i.map(t=>fill(t,w)),q.i.every(t=>strip(t).length<44)?'two':'')},
  read:q=>`<div class="text">${q.pic?pic(q.pic):''}<h4>${q.title}</h4><p>${q.text}</p></div>${ol(q.i.map(([a,b])=>`${a}${line(b)}`),'wr')}`,
  line:q=>{const row=(r)=>q.pics?`<span class="cue">${pic(r[0])}${r[1]?`<b class="${r[1]=='✗'?'no':''}">${r[1]}</b>`:''}</span>`:r[0],a=r=>r[r.length-1];
-  return(q.box?box(q.box):'')+(q.table?table(q.table):'')+(q.ex?`<p class="ex"><b>Example:</b> ${q.pics?row(q.ex)+' ':q.ex[0]+' → '}<i>${a(q.ex)}</i></p>`:'')+ol(q.i.map(r=>`${row(r)}${line(a(r))}`),q.pics?'cues':'wr')},
+  return(q.box?box(q.box):'')+(q.table?table(q.table):'')+(q.ex?`<p class="ex"><b>Example:</b> ${q.pics?row(q.ex)+' ':q.ex[0]+' → '}<i>${a(q.ex)}</i></p>`:'')+ol(q.i.map(r=>`${row(r)}${line(a(r))}`),q.pics?'cues':q.col?'wr col':'wr')},
  fill:q=>table(q.table,c=>fill(c,8)),
- table:q=>table(q.table)+ol(q.i.map(([a,b])=>`${a}${line(b)}`),'wr col'),
+ table:q=>(q.table?table(q.table):'')+ol(q.i.map(([a,b])=>`${a}${line(b)}`),'wr col'),
  match:q=>`<div class="match"><ol>${q.l.map((x,i)=>`<li><span class="gap" style="min-width:2.6em">${an(q.a[i])}</span> ${x}</li>`).join('')}</ol><ul>${q.r.map((x,i)=>`<li><b>${'abcdefgh'[i]}</b>${x}</li>`).join('')}</ul></div>`,
+ mc:q=>`<ol class="mc">${q.i.map(([t,o,a])=>`<li><div>${t}</div><p>${o.map((x,i)=>`<span class="${key&&'ABCD'[i]==a?'on':''}"><b>${'ABCD'[i]})</b> ${x}</span>`).join('')}</p></li>`).join('')}</ol>`,
  order:q=>`<div class="order">${q.i.map(([t,n])=>`<p><span class="sq">${an(n)}</span>${t}</p>`).join('')}</div>`,
  talk:q=>{let n=0;const w=q.box?20:0;return(q.box?box(q.box):'')+`<div class="talk">${q.i.map(([who,t])=>{const whole=/^\{[^}]*\}$/.test(t);const num=/\{/.test(t)?`<b class="n">${++n}</b>`:'<b class="n e"></b>';return`<p>${num}<b class="who">${who}:</b>${whole?line(t.slice(1,-1)):`<span>${fill(t,w||14)}</span>`}</p>`}).join('')}</div>`},
  survey:q=>`<table class="data survey"><tr>${q.cols.map(c=>`<th>${c}</th>`).join('')}</tr>${'x'.repeat(q.rows).split('').map(()=>`<tr>${q.cols.map(()=>'<td></td>').join('')}</tr>`).join('')}</table>`,
