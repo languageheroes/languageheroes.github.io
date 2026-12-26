@@ -1,5 +1,5 @@
 // Extra tests of the Language Heroes Test Books. window.TB = {book, units, parts}; made by build.py from the text files of the tests.
-{const T=TB,B=T.book,A='../../assets/',IMG=A+'img/'+(B=='5'?'':B+'/'),app=document.querySelector('#app'),$=s=>document.querySelector(s);
+{const T=TB,B=T.book,A='../../assets/',IMG=A+'img/'+(T.img??(B=='5'?'':B+'/')),app=document.querySelector('#app'),$=s=>document.querySelector(s);
 const LV=['Rising Hero','Super Hero','Language Hero'],STAR=['One star: easy','Two stars: medium','Three stars: hard'],P=T.parts,KEY='lh'+B+'-tb';
 let S={};try{S=JSON.parse(localStorage[KEY]||'{}')}catch{}
 const save=()=>{try{localStorage[KEY]=JSON.stringify(S)}catch{}};
@@ -35,8 +35,8 @@ const HERO=B=='5'?['emma','leo','sofia','ela','noah']:['emma','kai','leo','sofia
 const who=x=>{const n=ALL.findIndex(y=>y.id==x.id);return HERO[n%HERO.length]+'-'+MOOD[(n+(n/HERO.length|0))%6]};
 const title=u=>u.name+(u.title?': '+u.title:'');
 
-function home(){color('#7B2D8E');document.title=`Language Heroes ${B}: Test Book, Extra Tests`;
- app.innerHTML=`<div class="hero"><div><div class="tag"><small>Language Heroes ${B} Test Book</small><h1>Extra Tests</h1></div><div class="cast">${T.cast.map(f=>face(f)).join('')}</div></div></div><main><p class="lead">Have you finished a unit in your Test Book? Choose the same unit here and solve new tests!</p><ul class="count"><li><b>${ALL.length}</b>tests</li><li><b>${qn(ALL)}</b>questions</li><li><b>3</b>levels</li></ul>
+function home(){const soon=!ALL.length;color('#7B2D8E');document.title=`Language Heroes ${B}: Test Book, Extra Tests`;
+ app.innerHTML=`<div class="hero"><div><div class="tag"><small>Language Heroes ${B} ${T.sub||''}Test Book</small><h1>Extra Tests</h1></div><div class="cast">${T.cast.map(f=>face(f)).join('')}</div></div></div><main><p class="lead">Have you finished a unit in your Test Book? ${soon?'New tests are coming here soon, unit by unit.':'Choose the same unit here and solve new tests!'}</p><ul class="count"${soon?' hidden style="display:none"':''}><li><b>${ALL.length}</b>tests</li><li><b>${qn(ALL)}</b>questions</li><li><b>3</b>levels</li></ul>
  <nav class="units">${T.units.map(u=>{const a=KS.flatMap(k=>list(u.id,k)),d=done(a);return a.length?`<a class="ucard" href="#${u.id}" style="--c:${u.color}">${pic(u.pic)}<div><h2>${u.name}</h2>${u.title?`<p>${u.title}</p>`:''}<small>${a.length} tests · ${d} done</small><div class="pbar"><i style="width:${d/a.length*100}%"></i></div></div></a>`:`<div class="ucard off" style="--c:${u.color}">${pic(u.pic)}<div><h2>${u.name}</h2>${u.title?`<p>${u.title}</p>`:''}<small>Coming soon</small></div></div>`}).join('')}</nav></main>`}
 
 function unit(uid){const u=T.units.find(x=>x.id==uid),i=T.units.indexOf(u);color(u.color);document.title=`Language Heroes ${B} Test Book: ${title(u)}`;
