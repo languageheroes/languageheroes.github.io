@@ -1,0 +1,61 @@
+// Extra tests of the Language Heroes Test Books. window.TB = {book, units, parts}; made by build.py from the text files of the tests.
+{const T=TB,B=T.book,A='../../assets/',IMG=A+'img/'+(B=='5'?'':B+'/'),app=document.querySelector('#app'),$=s=>document.querySelector(s);
+const LV=['Rising Hero','Super Hero','Language Hero'],STAR=['One star: easy','Two stars: medium','Three stars: hard'],P=T.parts,KEY='lh'+B+'-tb';
+let S={};try{S=JSON.parse(localStorage[KEY]||'{}')}catch{}
+const save=()=>{try{localStorage[KEY]=JSON.stringify(S)}catch{}};
+const face=(f,c='')=>`<img class="${c}" src="${IMG}${f}.webp" alt="">`,pic=(p,c='')=>`<img class="${c}" src="${A}${(T.own||[]).includes(p)?'tb':'pics'}/${p}.svg" alt="">`;
+const NAMES={davis:'Coach Davis',johnson:'Ms Johnson',green:'Mrs Green',baker:'Mr Baker',hart:'Mr Hart'},nm=f=>{const k=f.split('-')[0];return NAMES[k]||k[0].toUpperCase()+k.slice(1)};
+const gap=s=>s.replace(/_{2,}/g,'<span class="gapw" role="img" aria-label="gap"></span>').replace(/\*([^*]+)\*/g,'<b>$1</b>');
+const clock=([h,m])=>{const a=(v,r)=>{const t=v*Math.PI/180;return(50+r*Math.sin(t)).toFixed(1)+' '+(50-r*Math.cos(t)).toFixed(1)};
+ return `<svg viewBox="0 0 100 100" role="img" aria-label="clock"><circle cx="50" cy="50" r="46" fill="#fff" stroke="#F7931E" stroke-width="6"/>${[...Array(12)].map((_,i)=>{const[x,y]=a((i+1)*30,36).split(' ');return`<text x="${x}" y="${+y+3.5}" font-size="10" font-weight="600" text-anchor="middle" fill="#1b2a6b">${i+1}</text>`}).join('')}<path d="M50 50L${a((h%12+m/60)*30,21)}" stroke="#1b2a6b" stroke-width="5" stroke-linecap="round"/><path d="M50 50L${a(m*6,33)}" stroke="#E6007E" stroke-width="3" stroke-linecap="round"/><circle cx="50" cy="50" r="3.5" fill="#1b2a6b"/></svg>`};
+const cell=c=>c.replace(/@([\w-]+)/g,(_,p)=>pic(p));
+// one block of a question: dialogue, pictures, text, notice, chat, table, chart, clock
+const BL={
+d:v=>`<div class="dlg">${v.map(([f,t],i)=>`<div class="${i%2?'r':''}">${f[0]=='@'?pic(f.slice(1),'pl'):face(f)}<p>${f[0]=='@'?'':`<small>${nm(f)}</small>`}${gap(t)}</p></div>`).join('')}</div>`,
+p:v=>`<div class="pics ${v.length>3?'many':''}">${v.map(([p,n,c])=>c||n>1?`<figure><span class="${n>1?'grp':''}">${pic(p).repeat(n)}</span>${c?`<figcaption>${c}</figcaption>`:''}</figure>`:pic(p)).join('')}</div>`,
+f:v=>`<div class="pics">${v.map(f=>`<figure>${face(f)}<figcaption>${nm(f)}</figcaption></figure>`).join('')}</div>`,
+t:v=>`<p class="txt">${gap(v)}</p>`,
+n:v=>`<div class="note">${v.pic?`<div class="row" style="margin:0">${v.pic.map(p=>pic(p)).join('')}</div>`:''}<h4>${v.t}</h4>${v.l.map(x=>`<span>${gap(cell(x))}</span>`).join('')}</div>`,
+m:v=>`<div class="chat"><h4>${v.t}</h4>${v.l.map(([w,x])=>`<p class="${w=='Me'?'me':''}">${w=='Me'?'':`<small>${w}</small>`}${gap(x)}</p>`).join('')}</div>`,
+b:v=>`<div class="scroll"><table class="tab"><tr>${v[0].map(c=>`<th>${cell(c)}</th>`).join('')}</tr>${v.slice(1).map(r=>`<tr>${r.map(c=>`<td>${gap(cell(c))}</td>`).join('')}</tr>`).join('')}</table></div>`,
+c:v=>{const m=Math.max(...v.d.map(x=>x[1]));return`<div class="chart"><h4>${v.t}</h4>${v.d.map(([l,n],i)=>`<div><span>${l}</span><i style="--k:${['#0B7FB5','#B85C00','#2A8A37','#A0308F','#C4122F','#1b2a6b'][i%6]};width:${n/m*100}%">${n}</i></div>`).join('')}</div>`},
+k:v=>`<div class="pics">${v.map(clock).join('')}</div>`};
+const FX={};let ac=null,on=true;try{on=localStorage.sound!='off'}catch{}
+const play=(n,wait=0)=>{if(!on)return;const C=window.AudioContext||window.webkitAudioContext;if(!C)return;ac=ac||new C();if(ac.state!='running')ac.resume();
+ (FX[n]=FX[n]||fetch(`${A}sound/${n}.mp3`).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((y,n)=>ac.decodeAudioData(b,y,n)))).then(b=>{if(!on||!ac)return;const s=ac.createBufferSource();s.buffer=b;s.connect(ac.destination);s.start(ac.currentTime+wait)}).catch(()=>{delete FX[n]})};
+{const b=document.createElement('button'),d=()=>{b.setAttribute('aria-pressed',on);b.textContent=on?'Sound on':'Sound off'};b.className='snd';b.onclick=()=>{on=!on;try{localStorage.sound=on?'on':'off'}catch{}if(!on&&ac){ac.close();ac=null;for(const k in FX)delete FX[k]}else play('pair');d()};d();$('.top div').append(b)}
+const party=()=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const d=document.createElement('div');d.className='party';d.innerHTML=[...Array(36)].map((_,i)=>`<i style="left:${Math.random()*100}%;background:${['#FFD400','#E6007E','#0B7FB5','#3BA648','#7B2D8E'][i%5]};animation-delay:${Math.random()*.6}s"></i>`).join('');document.body.append(d);setTimeout(()=>d.remove(),3400)};
+const starsOf=(s,n)=>s==null?0:s==n?3:s>=n*.7?2:s>=n*.4?1:0,stars=k=>[1,2,3].map(i=>`<img class="${i<=k?'':'off'}" src="${A}pics/star.svg" alt="">`).join('');
+// address of a test: #t1-v-2b = Theme 1, Vocabulary, level 2, second test (a, b, c ...); never changes when more tests are added
+const KS=Object.keys(P),AB='abcdefgh',list=(u,k)=>(P[k].tests[u]||[]).flatMap((ts,l)=>ts.map((t,i)=>({id:`${u}-${k}-${l+1}${AB[i]}`,u,k,l,i,t}))),ALL=T.units.flatMap(u=>KS.flatMap(k=>list(u.id,k)));
+const done=a=>a.filter(x=>S[x.id]!=null).length,qn=a=>a.reduce((s,x)=>s+x.t.q.length,0),no=x=>list(x.u,x.k).findIndex(y=>y.id==x.id)+1;
+const color=c=>document.body.style.setProperty('--c',c);
+// a different face for every test
+const HERO=B=='5'?['emma','leo','sofia','ela','noah']:['emma','kai','leo','sofia','ela','noah'],MOOD=[1,9,7,8,2,3];
+const who=x=>{const n=ALL.findIndex(y=>y.id==x.id);return HERO[n%HERO.length]+'-'+MOOD[(n+(n/HERO.length|0))%6]};
+const title=u=>u.name+(u.title?': '+u.title:'');
+
+function home(){color('#7B2D8E');document.title=`Language Heroes ${B}: Test Book, Extra Tests`;
+ app.innerHTML=`<div class="hero"><div><div class="tag"><small>Language Heroes ${B} Test Book</small><h1>Extra Tests</h1></div><div class="cast">${T.cast.map(f=>face(f)).join('')}</div></div></div><main><p class="lead">Have you finished a unit in your Test Book? Choose the same unit here and solve new tests!</p><ul class="count"><li><b>${ALL.length}</b>tests</li><li><b>${qn(ALL)}</b>questions</li><li><b>3</b>levels</li></ul>
+ <nav class="units">${T.units.map(u=>{const a=KS.flatMap(k=>list(u.id,k)),d=done(a);return a.length?`<a class="ucard" href="#${u.id}" style="--c:${u.color}">${pic(u.pic)}<div><h2>${u.name}</h2>${u.title?`<p>${u.title}</p>`:''}<small>${a.length} tests · ${d} done</small><div class="pbar"><i style="width:${d/a.length*100}%"></i></div></div></a>`:`<div class="ucard off" style="--c:${u.color}">${pic(u.pic)}<div><h2>${u.name}</h2>${u.title?`<p>${u.title}</p>`:''}<small>Coming soon</small></div></div>`}).join('')}</nav></main>`}
+
+function unit(uid){const u=T.units.find(x=>x.id==uid),i=T.units.indexOf(u);color(u.color);document.title=`Language Heroes ${B} Test Book: ${title(u)}`;
+ app.innerHTML=`<main><div class="bar"><a class="btn back" href="#home" aria-label="All units">‹</a>${pic(u.pic,'plain')}<div><h2>${title(u)}</h2><p>Start with one star. Then try two and three stars!</p></div></div><div class="parts">${KS.map(k=>{const p=P[k],a=list(uid,k);return a.length?`<section class="part" style="--c:${p.color}"><header><div class="trio">${p.faces.map((f,j)=>face(HERO[(i+j+KS.indexOf(k))%HERO.length]+'-'+MOOD[(i+j*2+KS.indexOf(k))%6])).join('')}</div><h3>${p.name}</h3><p>${p.about[uid]}</p></header>${LV.map((n,l)=>{const t=a.filter(x=>x.l==l);return t.length?`<div class="lvl"><p><span class="st" role="img" aria-label="${STAR[l]}">${stars(l+1)}</span>${n}</p><div class="go">${t.map(x=>{const s=S[x.id],g=starsOf(s,x.t.q.length);return`<a href="#${x.id}" class="${s==null?'':'did'}"><b>Test ${no(x)}</b><small>${s==null?x.t.q.length+' questions':s+' / '+x.t.q.length+(g==3?' ★':'')}</small></a>`}).join('')}</div></div>`:''}).join('')}</section>`:''}).join('')}</div></main>`}
+
+function test(x){const{k,l,u:uid,t}=x,p=P[k],u=T.units.find(y=>y.id==uid),n=t.q.length,W=who(x),name=x.id,set=list(uid,k),next=set[set.findIndex(y=>y.id==name)+1];color(u.color);document.title=`${p.one} ${no(x)}: ${title(u)}`;
+ const card=(q,i)=>{const o=q.o,look=o[0][0]=='@'||/^\d+:\d\d!$/.test(o[0]),long=Math.max(...o.map(x=>x.length)),sh=!look&&long<17;
+  return`<fieldset class="q1" data-i="${i}">${q.b.map(([k,v])=>BL[k](v)).join('')}<legend class="stem" style="float:left;width:100%"><span class="n">${i+1}</span><span>${gap(q.q)}</span></legend><div class="ops ${look?'look':sh?'short':''}" style="clear:both">${o.map((x,j)=>`<label><input type="radio" name="q${i}" value="${j}"><b>${'ABCD'[j]}</b>${look?(x[0]=='@'?x.slice(1).split('+').map(y=>pic(y)).join(''):clock(x.slice(0,-1).split(':').map(Number))):`<span class="${long>11?'lg':''}">${gap(x)}</span>`}</label>`).join('')}</div><p class="verdict" aria-live="polite" hidden></p></fieldset>`};
+ const wt=q=>3+q.o.length*(Math.max(...q.o.map(x=>x.length))<17?.5:1)+q.b.reduce((a,[k,v])=>a+(k=='d'?v.length*2.4:k=='t'?v.length/45:k=='n'||k=='m'?v.l.length*1.2+2:k=='b'?v.length:k=='c'?v.d.length*1.1+1:3),0);
+ // two columns of nearly the same height, numbers run down the columns
+ const w=t.q.map(wt),all=w.reduce((a,b)=>a+b,0);let cut=1,best=1e9;for(let i=1,a=0;i<n;i++){a+=w[i-1];if(Math.abs(a-all/2)<best){best=Math.abs(a-all/2);cut=i}}
+ app.innerHTML=`<main><div class="head">${face(W,'who')}<div><h2>${p.one} ${no(x)}</h2><p><b>${title(u)}</b><br>Level ${l+1}: ${LV[l]} · ${n} questions</p></div><a class="btn back" href="#${uid}" aria-label="Back">‹</a></div><div class="pupil"><span>Name:</span><span>Class:</span><span>Number:</span><span>Score:&emsp;&emsp;/ ${n}</span></div>${t.tip?`<div class="tipb">${pic('bulb')}<p><b>Remember!</b> ${gap(t.tip)}</p></div>`:''}<form><div class="qs"><div class="col">${t.q.slice(0,cut).map(card).join('')}</div><div class="col">${t.q.slice(cut).map((q,i)=>card(q,i+cut)).join('')}</div></div><div id="res"></div><div class="foot"><p class="left" aria-live="polite">0 of ${n} answered</p><button type="submit" id="chk">Check my answers</button><button type="button" class="alt" id="prt">Print this test</button></div></form><p class="links">languageheroes.github.io/${B}/tb/</p></main>`;
+ const f=app.querySelector('form'),qs=[...f.querySelectorAll('.q1')],got=()=>qs.map(x=>x.querySelector(':checked')?.value);
+ f.onchange=e=>{const c=got().filter(x=>x!=null).length;e.target.closest('.q1').classList.remove('miss');$('.left').textContent=`${c} of ${n} answered`;play('tap')};
+ $('#prt').onclick=()=>print();
+ f.onsubmit=e=>{e.preventDefault();const g=got(),m=g.findIndex(x=>x==null);if(m>=0){qs.forEach((x,i)=>x.classList.toggle('miss',g[i]==null));$('.left').textContent=`Answer all the questions first. Look at the yellow boxes.`;qs[m].scrollIntoView({behavior:'smooth',block:'center'});return}
+  let s=0;qs.forEach((x,i)=>{const a=t.q[i].a,ok=g[i]==a;s+=ok;x.classList.add('done',ok?'right':'wrong');x.querySelectorAll('label').forEach((b,j)=>{b.firstChild.disabled=true;if(j==a)b.classList.add('good');else if(j==g[i])b.classList.add('bad')});const v=x.querySelector('.verdict');v.hidden=false;v.textContent=ok?'Correct!':`Not quite. The answer is ${'ABCD'[a]}.`});
+  const st=starsOf(s,n);S[name]=Math.max(s,S[name]??0);save();const h=W.split('-')[0];
+  $('#res').innerHTML=`<div class="result">${face(h+(st>1?'-2':'-7'),'who')}<div class="stars">${stars(st)}</div><p class="big">${s} / ${n}</p><p>${st==3?'Perfect! You’re a real hero!':st==2?'Great work! Look at the red box and learn from it.'.replace('box and learn from it',n-s>1?'boxes and learn from them':'box and learn from it'):st==1?'Good start! Read the red boxes and try again.':'Don’t worry! Read the tip and the red boxes. Then try again.'}</p><div class="row"><button type="button" class="${st>1?'alt':''}" id="again">Try again</button><a class="btn ${st>1?'':'alt'}" href="#${next?next.id:uid}">${next?'Next test':'More tests'}</a></div></div>`;
+  $('.foot').hidden=true;$('.foot').style.display='none';$('#again').onclick=()=>{test(x);scrollTo(0,0)};if(st>1)party();play(st>1?'win':'lose');if(h!='kai')play(`${h}-${st==3?'perfect':st==2?'great':'notyet'}`,1.3);$('#res').scrollIntoView({behavior:'smooth',block:'center'})}}
+const go=()=>{const h=location.hash.slice(1),x=ALL.find(y=>y.id==h),u=h.split('-')[0];if(x)test(x);else if(T.units.some(y=>y.id==u))unit(u);else home();scrollTo(0,0)};
+addEventListener('hashchange',go);go()}
