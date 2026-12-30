@@ -11,13 +11,13 @@ const SEC={sheets:['Worksheets','Worksheets for every unit. Print them for homew
  written:['Written exams','Two written exams a term, each in Group A and Group B: open-ended questions, 100 points, with answer key and points. The topics follow the Ministry’s 2026–2027 tables in Term 1; Term 2 is our plan.'],
  listening:['Listening exams','One practical exam for every unit, with the recording and the script. 100 points.'],
  speaking:['Speaking exams','Questions, role cards, a scoring guide and a class list for every unit. 100 points.']};
-const COVER={1:'logo-1',2:'kids/logo-2',3:'kids/logo-3',4:'kids/logo-4',5:'covers/k5',6:'covers/k6',7:'covers/k7',8:'covers/k8'},pic=n=>`../assets/img/${COVER[n]}.webp`,gate=$('#gate');gate.remove();
+const COVER={1:'covers/k1',2:'covers/k2',3:'kids/logo-3',4:'kids/logo-4',5:'covers/k5',6:'covers/k6',7:'covers/k7',8:'covers/k8'},pic=n=>`../assets/img/${COVER[n]}.webp`,gate=$('#gate');gate.remove();
 $('#see',gate).onchange=e=>$('#pw',gate).type=e.target.checked?'text':'password';
 // every address (#1, #2 ...) starts locked: the key and the opened papers of the grade before are thrown away
 async function start(){const t=++turn;master=null;data={};got={};sec='sheets';$('#print').innerHTML='';app.innerHTML='';
  try{vault=vault||await(await fetch('d/v.json',{cache:'no-cache'})).json()}catch(e){app.innerHTML='<p class="lead">The page can’t load. Check your internet connection and open the page again.</p>';return}
  if(t!=turn)return;g=+location.hash.slice(1);if(!vault.g.includes(g)){g=0;app.append(el('<h1 class="pt">For Teachers</h1>'),el('<p class="intro">Choose a book. Each book asks for the teachers’ password.</p>'),el(`<nav class="books" aria-label="Books">${vault.g.map(n=>`<a href="#${n}"><img src="${pic(n)}" alt=""><b>Language Heroes ${n}</b></a>`).join('')}</nav>`));scrollTo(0,0);return}
- const p=$('#pw',gate);p.value='';p.type='password';$('#see',gate).checked=false;$('#msg',gate).textContent='';$('button',gate).disabled=false;$('h1',gate).textContent='Language Heroes '+g;const im=$('img',gate);im.src=pic(g);im.className=g<5?'lo':'co';app.append(gate);scrollTo(0,0);if(matchMedia('(hover:hover)').matches)p.focus()}
+ const p=$('#pw',gate);p.value='';p.type='password';$('#see',gate).checked=false;$('#msg',gate).textContent='';$('button',gate).disabled=false;$('h1',gate).textContent='Language Heroes '+g;const im=$('img',gate);im.src=pic(g);im.className=/logo/.test(COVER[g])?'lo':'co';app.append(gate);scrollTo(0,0);if(matchMedia('(hover:hover)').matches)p.focus()}
 addEventListener('hashchange',start);addEventListener('pageshow',e=>e.persisted&&start());
 gate.onsubmit=async e=>{e.preventDefault();const m=$('#msg',gate),b=$('button',gate),t=turn,L=vault.L[g];m.textContent='One moment …';b.disabled=true;let k;
  try{const pw=$('#pw',gate).value.replace(/\s/g,'').toLocaleUpperCase('en');
