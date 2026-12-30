@@ -24,13 +24,28 @@ const fields=()=>{const f=[['school','School name'],['teacher','Teacher'],['cls'
  const d=el(`<details class="det" ${o.school?'':'open'}><summary>Your school’s details on the paper</summary><div>${f.map(([k,l])=>`<label>${l}<input data-k="${k}"></label>`).join('')}</div><p>Leave a box empty and you get a line to write on by hand. The details stay in this browser.</p></details>`);
  d.querySelectorAll('input').forEach(i=>{i.value=o[i.dataset.k];i.oninput=()=>{o[i.dataset.k]=i.value;save();d.dispatchEvent(new Event('details'))}});return d};
 async function home(){let ds;try{ds=await load(g)}catch(e){app.innerHTML='<p class="lead">The papers can’t load. Check your internet connection and open the page again.</p>';return}
- history.replaceState(null,'','#'+g);app.innerHTML='';
+ history.replaceState(null,'','#'+g);app.innerHTML='';if(ds.kit)return kit(ds);
  const t=el('<div class="tabs" role="group" aria-label="Grade"></div>');vault.g.forEach(n=>{const b=el(`<button aria-pressed="${n==g}">Grade ${n}</button>`);b.onclick=()=>{g=n;home()};t.append(b)});
  const s=el('<div class="tabs sec" role="group" aria-label="Kind of paper"></div>');Object.keys(SEC).filter(k=>ds.some(d=>d.sec==k)).forEach(k=>{const b=el(`<button aria-pressed="${k==sec}">${SEC[k][0]}</button>`);b.onclick=()=>{sec=k;home()};s.append(b)});
  app.append(t,s,el(`<p class="intro">${SEC[sec][1]}</p>`));
  const groups=new Map();ds.filter(d=>d.sec==sec).forEach(d=>{const k=d.unitName||(d.id[1]=='1'?'Term 1':'Term 2');groups.has(k)||groups.set(k,[]);groups.get(k).push(d)});
  for(const[k,v]of groups){const u=el(`<section class="unit"><h2>${k}</h2><div class="list"></div></section>`);v.forEach(d=>{const b=el(`<button><span>${d.label}</span>${d.sub?`<small>${d.sub}</small>`:''}</button>`);b.onclick=()=>open(d);u.lastChild.append(b)});app.append(u)}
  scrollTo(0,0)}
+// Books 1-4: finished PDF files and recordings, each one encrypted by itself; it is opened only when the teacher asks for it
+async function file(f){const b=new Uint8Array(await(await fetch(`d/${f}.bin?v=${vault.v}`)).arrayBuffer());return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},master,b.slice(12))}
+const got={};
+async function pages(f,name,p){const b=await(got[f]=got[f]||file(f).catch(e=>{delete got[f];throw e}));
+ if(!window.PDFLib)await new Promise((y,n)=>{const s=document.createElement('script');s.src='pdf-lib.min.js?v=1.17.1';s.onload=y;s.onerror=n;document.head.append(s)});
+ const D=PDFLib.PDFDocument,a=await D.load(b);if(p.length==a.getPageCount())return b;const d=await D.create();(await d.copyPages(a,p)).forEach(x=>d.addPage(x));d.setTitle(name);return d.save()}
+function kit(ds){const t=el('<div class="tabs" role="group" aria-label="Grade"></div>');vault.g.forEach(n=>{const b=el(`<button aria-pressed="${n==g}">Grade ${n}</button>`);b.onclick=()=>{g=n;home()};t.append(b)});
+ app.append(t,el(`<p class="intro">${ds.intro}</p>`));
+ const get=async(b,f,name,p)=>{const old=b.textContent;b.disabled=true;b.textContent='One moment …';try{const u=URL.createObjectURL(new Blob([await(p?pages(f,name,p):file(f))],{type:f.endsWith('-mp3')?'audio/mpeg':'application/pdf'}));
+   if(f.endsWith('-mp3')){const a=el(`<audio controls src="${u}"></audio>`);b.replaceWith(a);a.play().catch(()=>0);return}
+   const a=el('<a></a>');a.href=u;a.download=name+'.pdf';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4);b.textContent='Downloaded ✓'}catch(e){b.textContent='Try again'}b.disabled=false;if(b.textContent!='Try again')setTimeout(()=>b.textContent=old,2500)};
+ ds.units.forEach((u,n)=>{const S=el(`<details class="ku" ${n?'':'open'}><summary>${u.name}</summary></details>`);
+  u.groups.forEach(G=>{S.append(el(`<h3>${G.name}</h3>`));const L=el('<div class="kl"></div>');
+   G.items.forEach(i=>{const c=el(`<article>${i.thumb?`<img src="${i.thumb}" alt="" loading="lazy">`:''}<div><h4>${i.name}</h4><small>${i.sub||''}</small></div></article>`),d=el("<p></p>");c.querySelector("div").append(d);
+    i.files.forEach(([l,f,name,p])=>{const b=el(`<button class="${l=='Answers'?'an':''}">${l}</button>`);b.onclick=()=>get(b,f,name,p);d.append(b)});L.append(c)});S.append(L)});app.append(S)});scrollTo(0,0)}
 function open(d){let key=false;app.innerHTML='';const v=el(`<div class="view"><button class="alt" id="bk">← Back</button><button id="go">Print</button>${d.nokey?'':'<label><input type="checkbox" id="ky">Show answers</label>'}</div>`);const f=fields(),st=el('<div class="stage"><div></div></div>');
  app.append(v,el(`<h2 style="color:var(--c);margin-bottom:12px">${d.unitName?d.unitName+' · ':''}${d.label}</h2>`));if(d.audio)app.append(el(`<audio controls preload="none" src="../${d.audio}"></audio>`));app.append(f,el('<p style="margin:12px 0"></p>'),st);
  const pr=$('#print');
