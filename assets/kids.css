@@ -67,3 +67,30 @@ main:has(.puz){overflow-x:clip}
 
 .frame{display:block;max-width:100%;max-height:min(39vh,460px);width:auto;margin:0 auto 14px;border-radius:22px;border:6px solid #fff;box-shadow:0 6px 0 #0002;box-sizing:border-box}
 .card{position:relative}.card .nut.won{position:absolute;top:-10px;right:-8px;width:54px;height:54px;object-fit:contain;filter:drop-shadow(0 2px 3px #0005);opacity:1;margin:0}
+
+/* fit */
+/* games fill the screen without scrolling: sizes come from fit() in kids.js */
+main.fit{padding-bottom:0}.side{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px}.side .say{width:100%;margin-bottom:0}.side .nuts{margin-bottom:0}
+.fit .stage{height:var(--sh);width:var(--sw);min-height:0;padding:12px;margin:0 auto 16px}.side .stage,.side .opts{margin:0}.fit .stage>.toy{width:100%;height:100%;max-width:none;object-fit:contain}
+.fit .stage .n,.fit .stage .n.many{width:var(--nz);height:var(--nz);max-width:none;flex:none}.fit .stage .n .toy{width:100%;height:100%;object-fit:contain}.fit .stage .n b{font-size:calc(var(--nz)*.5)}
+.fit .peep.big{width:min(calc(var(--sh) - 24px),calc(var(--sw) - 24px));height:auto;aspect-ratio:1}.fit .drive{flex:1;height:100%;width:auto}.fit .drive>span{height:100%;width:100%;display:block}.fit .drive .toy{width:100%;height:100%;object-fit:contain}
+.fit .drop.big{width:min(calc(var(--sh)*.5),150px);height:auto;aspect-ratio:1}.fit .glass.big{height:min(calc(var(--sh) - 4px),440px);width:auto}.fit .glass.big .toy{width:94%;height:94%}.fit .stage:has(.glass.big){height:var(--sh);padding:0}
+.fit .still>.stop{position:absolute;right:16px;bottom:14px}
+.fit .opts{grid-template-columns:repeat(var(--c),1fr);grid-auto-rows:var(--oh);max-width:var(--ow);width:100%;gap:12px}.fit .opt{min-height:0;height:100%;padding:8px;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr)}.fit .opt:has(.dots){grid-template-rows:minmax(0,1fr) auto}
+.fit .opt>.toy,.fit .opt .scene,.fit .opt .scene .toy{width:100%;height:100%;object-fit:contain}.fit .opt .scene{display:block}.fit .opt img.num{height:100%;max-height:120px;width:auto}.fit .opt b.num{font-size:min(calc(var(--oh)*.4),84px)}.fit .opt .dots{margin-top:4px}
+.fit .yn{height:min(100%,140px);width:auto;max-width:100%}.fit .pot{height:100%}.fit .golamp,.fit .opt .stop.big{height:min(100%,150px);width:auto;aspect-ratio:1;font-size:calc(min(var(--oh),160px)*.27)}
+.fit .sz{height:100%}.fit .opt .sz .toy{height:calc(var(--oh)*.7);width:auto}.fit .opt .sz.s .toy{height:calc(var(--oh)*.28)}
+.fit .mem{grid-template-columns:repeat(var(--c),var(--z));justify-content:center;max-width:none;gap:12px}.fit .mem .toy{height:88%;object-fit:contain}.fit .path{grid-template-columns:repeat(var(--c),var(--z));justify-content:center;max-width:none;gap:12px;margin:0 auto 14px}.fit .path .toy{height:80%;object-fit:contain}.fit.side .path{margin:0}.fit.side .turn{flex-direction:column;gap:12px}.fit .path .p0,.fit .path .p1{height:auto}
+.fit .board svg{height:var(--th);max-height:none;width:100%}.fit .board,.fit .board.let{max-width:calc(var(--tw) + 12px)}
+.now{animation:pop .7s}@keyframes wig{0%,100%{rotate:-7deg}50%{rotate:7deg}}.die.wait img{animation:wig .9s ease-in-out infinite}.wig{animation:wig .5s ease-in-out infinite}
+.hint-hand{position:absolute;left:0;top:0;width:78px;z-index:20;pointer-events:none;filter:drop-shadow(0 4px 5px #0006);transform-origin:50% 8%}
+.tale{display:flex;flex-direction:column;align-items:center;padding-bottom:18px}.tale .say{margin-bottom:8px}.tale>.two{margin-top:auto}.tale .frame{margin-bottom:12px;flex:none}
+.tale.side{display:grid;grid-template-columns:auto minmax(230px,1fr);grid-template-rows:auto minmax(0,1fr) auto;gap:0 18px;justify-items:center;max-width:1160px}.tale.side .nuts{grid-column:1/-1}.tale.side .frame{grid-row:2/4;grid-column:1;margin:0;align-self:center;max-width:60vw}.tale.side .say{grid-column:2;grid-row:2;align-self:center;flex-direction:column}.tale.side>.two{grid-column:2;grid-row:3}
+.player{display:flex;align-items:center;gap:18px;background:#fff;border-radius:34px;padding:16px 20px;max-width:760px;margin:0 auto 16px;box-shadow:0 5px 0 #0002}.pp.round{width:104px;height:104px}.pp.round svg{width:62px;height:62px}.player .bar{flex:1;height:26px;border-radius:13px;background:#E3EAF6;overflow:hidden;cursor:pointer}.player .bar i{display:block;height:100%;width:0;background:#067D5F;border-radius:13px}.player:not(.on) .pp{animation:beat 1.6s infinite}@keyframes beat{50%{transform:scale(1.07)}}
+@media(max-height:520px) and (orientation:landscape){header{border-bottom-width:4px}header>div{min-height:52px;padding:3px 12px}header img{height:46px}header h2{font-size:20px}header .round{width:46px;height:46px;box-shadow:0 3px 0 #0003}header .round svg{width:28px;height:28px}
+main{padding-top:8px}.nuts{position:absolute;top:6px;left:50%;translate:-50%;z-index:2;margin:0!important;padding:3px 10px!important}.nuts img{width:28px;height:32px}.say{min-height:54px;font-size:21px;margin-bottom:8px}.say .round{width:52px;height:52px}.say .round svg{width:32px;height:32px}
+.two .round{width:64px;height:64px}.two .round svg{width:38px;height:38px}.end{gap:8px;padding-top:0}.end h2{font-size:38px}.dance svg,.dance img{width:84px}.dance :is(.toy){height:84px!important}
+.hero{padding-top:8px}.hero h1{font-size:40px;-webkit-text-stroke-width:9px}.hero .row{padding:4px 0 6px;border-bottom-width:12px}
+.cp{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:8px 14px;align-items:center;padding-bottom:8px}.cp .board,.cp .room{grid-row:1/3}.cp .board{margin:0;width:100%}.cp .board canvas,.cp .board svg{max-height:calc(100vh - 88px)}.cp .room{height:calc(100vh - 84px)}.cp .pal{margin:0}.cp .tray{margin:0;gap:6px;grid-template-columns:repeat(4,1fr)}.cp .tray button{padding:4px;border-radius:14px}.cp .tray .toy{height:auto;max-height:64px;width:100%}
+.turn>img{width:64px}.die{width:92px;height:92px}}
+.end .dance :is(img,svg){height:min(19vh,130px);width:auto;max-width:29vw;object-fit:contain}@media(max-height:520px){.end .dance :is(img,svg,.toy){height:84px!important}}
