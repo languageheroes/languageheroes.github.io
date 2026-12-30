@@ -19,6 +19,8 @@ const unlock=()=>{if(!on)return;const C=window.AudioContext||window.webkitAudioC
 const fx=(n,v=.6)=>{if(on&&ac)load(n).then(b=>{if(!b||!on)return;const s=ac.createBufferSource(),g=ac.createGain();g.gain.value=v;s.buffer=b;s.connect(g);g.connect(ac.destination);s.start()})};
 // a wrong tap: two wooden notes going down, then "Try again!"; never a sad or loud sound
 const wrong=async()=>{quiet();const me=said;fx('no',1);await wait(620);if(me!=said||!on)return me==said;await new Promise(y=>{clip=new Audio(A+'sound/try-again.mp3');clip.onended=clip.onerror=y;setTimeout(y,2500);clip.play().catch(y)});await wait(150);return me==said};
+// short lines for all units (assets/sound), one after the other
+const voice=async(...l)=>{quiet();const me=said;for(const x of l){if(me!=said||!on)return;await new Promise(y=>{clip=new Audio(A+`sound/${x}.mp3`);clip.onended=clip.onerror=y;setTimeout(y,2500);clip.play().catch(y)})}};
 // nobody taps for a while: the question is said again, twice at most
 const idle=(ask,off)=>{let n=0,last=Date.now(),v=run;const up=()=>last=Date.now(),t=setInterval(()=>{if(v!=run||off()||n>1){clearInterval(t);removeEventListener('pointerdown',up)}else if(Date.now()-last>12000){n++;up();ask()}},1000);addEventListener('pointerdown',up)};
 const quiet=()=>{said++;clip&&clip.pause();clip=null;window.speechSynthesis&&speechSynthesis.cancel()};
@@ -150,12 +152,12 @@ P['g-puzzle']=async()=>{page('<main></main>','play');const v=run,l=mix(U.puzzle|
   await new Promise(done=>{let left=pc.length,top=5;pc.forEach(p=>{let d=null;p.c.dataset.to=`${p.X},${p.Y}`;p.c.onpointerdown=e=>{if(p.fix)return;e.preventDefault();p.c.setPointerCapture(e.pointerId);d=[e.clientX-p.x,e.clientY-p.y];p.c.style.zIndex=++top;fx('tap')};p.c.onpointermove=e=>{if(!d)return;p.x=cl(e.clientX-d[0],-m,ZW-p.cw+m);p.y=cl(e.clientY-d[1],-m,ZH-p.ch+m);set(p)};
    p.c.onpointerup=p.c.onpointercancel=()=>{if(!d)return;d=null;if(Math.hypot(p.x-p.X,p.y-p.Y)<Math.min(pw,ph)*.4){p.fix=true;p.x=p.X;p.y=p.Y;set(p);p.c.style.zIndex=1;p.c.classList.add('fix');fx('pair');if(!--left)done()}else if(p.x+m+pw/2>bx&&p.x+m+pw/2<bx+bw&&p.y+m+ph/2>by&&p.y+m+ph/2<by+bh)fx('no',1)}})});if(v!=run)return;
   z.classList.add('full');$$('.pz').forEach(c=>c.remove());fx('ok');$$('.nuts img')[r].classList.add('on');$('.say span').textContent=its(w);$('.rep').onclick=()=>tell(its(w));await tell(its(w));await wait(1300);if(v!=run)return}finish(P['g-puzzle'],'play')};
-P['g-race']=()=>{const N=12,l=deal(ONE,N),at=[-1,-1],who=['dilly','pip'];let t=0,busy=false;
+P['g-race']=()=>{const N=12,l=deal(ONE,N),at=[-1,-1],who=['dilly','pip'];let T=0,t=0,busy=false;
  page(`<main>${sayBar(ACT?FR[1]+' ...?':'What is it?')}<div class="path">${l.map((w,i)=>`<div role="button" tabindex="0" aria-label="${w}" data-i="${i}">${toy(w)}</div>`).join('')}</div><div class="turn"><img alt=""><button class="die" aria-label="Throw"></button></div></main>`,'play');
- fit();const face=n=>$('.die').innerHTML=`<img src="${A}pics/die${n}.webp" alt="${n}">`,turn=()=>{const i=$('.turn>img');i.src=src(who[t]);i.alt=who[t];i.classList.remove('now');void i.offsetWidth;i.classList.add('now');$('.die').classList.add('wait')},cells=$$('.path div');face(2);turn();{const v=run;setTimeout(()=>v==run&&at[0]<0&&show($('.die')),900)}$('.rep').onclick=()=>tell(rq(l[Math.max(0,at[t])]));
+ fit();const face=n=>$('.die').innerHTML=`<img src="${A}pics/die${n}.webp" alt="${n}">`,turn=()=>{const i=$('.turn>img');i.src=src(who[t]);i.alt=who[t];i.classList.remove('now');void i.offsetWidth;i.classList.add('now');$('.die').classList.add('wait');const n=++T;idle(()=>voice(who[t],'throw'),()=>n!=T||busy);if(at[0]>=0)voice(who[t])},cells=$$('.path div');face(2);turn();{const v=run;setTimeout(()=>{if(v==run&&at[0]<0&&!busy){show($('.die'));voice(who[0],'throw')}},900)}$('.rep').onclick=()=>tell(rq(l[Math.max(0,at[t])]));
  const put=p=>{$(`.path .p${p}`)?.remove();if(at[p]>=0)cells[at[p]].insertAdjacentHTML('beforeend',`<img class="p${p}" src="${src(who[p])}" alt="">`)};
  cells.forEach(c=>c.onclick=()=>{if(!busy)tell(its(l[c.dataset.i]))});
- $('.die').onclick=async()=>{if(busy)return;busy=true;$('.die').classList.remove('wait');let n=1;for(let i=0;i<6;i++){n=1+rnd(2);face(n);fx('tap');await wait(110)}
+ $('.die').onclick=async()=>{if(busy)return;busy=true;quiet();$('.die').classList.remove('wait');let n=1;for(let i=0;i<6;i++){n=1+rnd(2);face(n);fx('tap');await wait(110)}
   for(let i=0;i<n&&at[t]<N-1;i++){at[t]++;put(t);fx('flip');await wait(420)}cells.forEach(c=>c.classList.remove('here'));cells[at[t]].classList.add('here');const w=l[at[t]];if(ACT)$('.say span').textContent=rq(w);await tell(rq(w));await wait(ACT?4500:2200);await tell(ACT?'Well done!':its(w));
   if(at[t]==N-1){await wait(300);finish(P['g-race'],'play');$('.dance').innerHTML=PIC(who[t]);return}t=1-t;turn();busy=false}};
 // tracing with a finger: four lines, then the letters of the unit
