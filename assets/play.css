@@ -158,3 +158,4 @@ main.two{display:flex}main.two .row{grid-column:auto}
 /* four pictures: two and two; a low screen: four in a row */
 .picks.p4{grid-template-columns:1fr 1fr;gap:14px;width:min(100%,calc((100dvh - 250px - var(--cut,0px))*1.33),900px)}.picks.p4 .big,.picks.p4 .big:nth-child(3){grid-column:auto}.picks.p4 .big,.picks.p4 .big img{aspect-ratio:4/3}
 @media(max-height:520px) and (orientation:landscape){.picks.p4{grid-template-columns:repeat(4,1fr);width:min(100%,calc((100dvh - 110px)*5.2))}}
+@media(max-width:620px) and (orientation:portrait){.tiles.o4{display:grid;grid-template-columns:1fr 1fr;width:min(100%,380px)}.tiles.o4 .tile{padding:8px 6px}}
