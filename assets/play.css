@@ -155,3 +155,6 @@ main.two{display:flex}main.two .row{grid-column:auto}
 @media(min-width:900px) and (min-height:521px){.four{width:max(min(100%,880px),min(100%,calc((100dvh - 330px - var(--cut,0px))*4),1100px))}}
 @media(max-height:520px) and (orientation:landscape){.four{width:max(min(70vw,500px),min(100%,calc((100dvh - 150px - var(--cut,0px))*4)))}.four em{font-size:14px;line-height:1.15;padding:1px 4px 5px}.four.done{width:min(64vw,460px)}.game:has(.four.done){gap:5px}.game:has(.four.done) .sent{font-size:17px;padding:4px 14px}.game:has(.four.done) .row .round,.game:has(.four.done) .row .xl{width:46px;height:46px}}
 @media(max-width:620px) and (max-height:640px){.four.done{width:min(206px,58vw);gap:9px}.game:has(.four.done) .sent{font-size:18px;padding:5px 12px}}
+/* four pictures: two and two; a low screen: four in a row */
+.picks.p4{grid-template-columns:1fr 1fr;gap:14px;width:min(100%,calc((100dvh - 250px - var(--cut,0px))*1.33),900px)}.picks.p4 .big,.picks.p4 .big:nth-child(3){grid-column:auto}.picks.p4 .big,.picks.p4 .big img{aspect-ratio:4/3}
+@media(max-height:520px) and (orientation:landscape){.picks.p4{grid-template-columns:repeat(4,1fr);width:min(100%,calc((100dvh - 110px)*5.2))}}
