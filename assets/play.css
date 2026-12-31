@@ -144,3 +144,14 @@ main.two{display:flex}main.two .row{grid-column:auto}
 @media(min-width:900px) and (min-height:521px) and (max-height:680px){.paper{font-size:25px;line-height:1.45;padding-block:8px}}
 @media(max-height:520px) and (orientation:landscape){.bas:has(button:nth-child(3)) button>span{height:calc(50dvh - 110px)}}
 .end .kids.cheer1 img{height:min(32dvh,400px);width:auto;max-width:86vw;object-fit:contain;filter:drop-shadow(0 10px 8px #0003)}@media(orientation:portrait){.end .kids.cheer1 img{height:min(40dvh,400px)}}@media(max-height:520px){.end .kids.cheer1 img{height:40dvh}.end .nut{width:11dvh}}
+.cnt b{width:var(--n,42px);height:var(--n,42px);font-size:calc(var(--n,42px)*.48);border-width:calc(var(--n,42px)*.09)}
+.flip{container-type:inline-size}.flip i:last-child{font-size:min(clamp(16px,4.5vw,25px),calc(140cqw/var(--l,1)))}
+@media(max-width:620px){.four{width:max(min(230px,62vw),min(100%,calc((100dvh - 330px - var(--cut,0px))*.86)))}.four em{font-size:clamp(15px,4.2vw,20px);line-height:1.2;overflow-wrap:anywhere}.four b{width:40px;height:40px;font-size:21px}.four.done{margin:0}.game:has(.four.done){gap:7px}}
+@media(max-width:620px){.strip,.strip.pap{font-size:max(14px,3.6cqw)}}
+@media(min-width:900px) and (min-height:521px){.four em{font-size:clamp(17px,2vw,26px);line-height:1.2;overflow-wrap:anywhere}}
+.cnt button{grid-template:100%/100%;padding:0}.cnt img{min-height:0;min-width:0}.four em{padding:2px 6px 9px}
+@media(max-width:620px){.strip{min-width:max-content}}
+.strip,.strip.pap{font-size:max(14px,3.6cqw)}
+@media(min-width:900px) and (min-height:521px){.four{width:max(min(100%,880px),min(100%,calc((100dvh - 330px - var(--cut,0px))*4),1100px))}}
+@media(max-height:520px) and (orientation:landscape){.four{width:max(min(70vw,500px),min(100%,calc((100dvh - 150px - var(--cut,0px))*4)))}.four em{font-size:14px;line-height:1.15;padding:1px 4px 5px}.four.done{width:min(64vw,460px)}.game:has(.four.done){gap:5px}.game:has(.four.done) .sent{font-size:17px;padding:4px 14px}.game:has(.four.done) .row .round,.game:has(.four.done) .row .xl{width:46px;height:46px}}
+@media(max-width:620px) and (max-height:640px){.four.done{width:min(206px,58vw);gap:9px}.game:has(.four.done) .sent{font-size:18px;padding:5px 12px}}
