@@ -43,15 +43,25 @@ async function file(f){const b=new Uint8Array(await(await fetch(`d/${f}.bin?v=${
 async function pages(f,name,p){const b=await(got[f]=got[f]||file(f).catch(e=>{delete got[f];throw e}));
  if(!window.PDFLib)await new Promise((y,n)=>{const s=document.createElement('script');s.src='pdf-lib.min.js?v=1.17.1';s.onload=y;s.onerror=n;document.head.append(s)});
  const D=PDFLib.PDFDocument,a=await D.load(b);if(p.length==a.getPageCount())return b;const d=await D.create();(await d.copyPages(a,p)).forEach(x=>d.addPage(x));d.setTitle(name);return d.save()}
+// a zip without compression, packed in the browser: [name in the zip, address of a public recording or coded name of a locked one]
+const CRC=Uint32Array.from({length:256},(_,n)=>{for(let k=8;k--;)n=n&1?n>>>1^0xEDB88320:n>>>1;return n});
+async function zip(list,tell){const parts=[],dir=[];let at=0,size=0,n=0;const te=new TextEncoder(),B=new Array(list.length);let next=0;
+ await Promise.all([1,2,3,4].map(async()=>{while(next<list.length){const i=next++,s=list[i][1];if(s.startsWith('../')){const r=await fetch(s);if(!r.ok)throw r.status;B[i]=new Uint8Array(await r.arrayBuffer())}else B[i]=new Uint8Array(await file(s));tell(++n)}}));
+ list.forEach(([name],i)=>{const b=B[i],q=te.encode(name);let c=-1;for(const x of b)c=CRC[(c^x)&255]^c>>>8;c=~c>>>0;
+  const h=(central)=>{const v=new DataView(new ArrayBuffer(central?46:30));let p=0;const w=(...a)=>a.forEach(x=>{v.setUint16(p,x,true);p+=2}),d=(...a)=>a.forEach(x=>{v.setUint32(p,x,true);p+=4});
+   d(central?0x02014b50:0x04034b50);if(central)w(20);w(20,0x800,0,0,(new Date().getFullYear()-1980)<<9|1<<5|1);d(c,b.length,b.length);w(q.length,0);if(central){w(0,0,0);d(0,at)}return v.buffer};
+  dir.push(h(1),q);size+=46+q.length;parts.push(h(0),q,b);at+=30+q.length+b.length});
+ const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,list.length,true);e.setUint16(10,list.length,true);e.setUint32(12,size,true);e.setUint32(16,at,true);
+ return new Blob([...parts,...dir,e.buffer],{type:'application/zip'})}
 function kit(ds){
  app.append(bar(),el(`<p class="intro">${ds.intro}</p>`));
- const get=async(b,f,name,p)=>{const old=b.textContent;b.disabled=true;b.textContent='One moment …';try{const u=URL.createObjectURL(new Blob([await(p?pages(f,name,p):file(f))],{type:f.endsWith('-mp3')?'audio/mpeg':'application/pdf'}));
+ const get=async(b,f,name,p,z)=>{const old=b.textContent;b.disabled=true;b.textContent='One moment …';try{const u=URL.createObjectURL(z?await zip(z,n=>b.textContent=`${n} of ${z.length} …`):new Blob([await(p?pages(f,name,p):file(f))],{type:f.endsWith('-mp3')?'audio/mpeg':'application/pdf'}));
    if(f.endsWith('-mp3')){const a=el(`<audio controls src="${u}"></audio>`);b.replaceWith(a);a.play().catch(()=>0);return}
-   const a=el('<a></a>');a.href=u;a.download=name+'.pdf';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4);b.textContent='Downloaded ✓'}catch(e){b.textContent='Try again'}b.disabled=false;if(b.textContent!='Try again')setTimeout(()=>b.textContent=old,2500)};
- ds.units.forEach((u,n)=>{const S=el(`<details class="ku" ${n?'':'open'}><summary>${u.name}</summary></details>`);
+   const a=el('<a></a>');a.href=u;a.download=name+(z?'.zip':'.pdf');document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4);b.textContent='Downloaded ✓'}catch(e){b.textContent='Try again'}b.disabled=false;if(b.textContent!='Try again')setTimeout(()=>b.textContent=old,2500)};
+ const first=ds.units.find(u=>!u.shut);ds.units.forEach(u=>{const S=el(`<details class="ku" ${u==first?'open':''}><summary>${u.name}</summary></details>`);if(u.note)S.append(el(`<p class="kn">${u.note}</p>`));
   u.groups.forEach(G=>{S.append(el(`<h3>${G.name}</h3>`));const L=el('<div class="kl"></div>');
    G.items.forEach(i=>{const c=el(`<article>${i.thumb?`<img src="${i.thumb}" alt="" loading="lazy">`:''}<div><h4>${i.name}</h4><small>${i.sub||''}</small></div></article>`),d=el("<p></p>");c.querySelector("div").append(d);
-    i.files.forEach(([l,f,name,p])=>{const b=el(`<button class="${l=='Answers'?'an':''}">${l}</button>`);b.onclick=()=>get(b,f,name,p);d.append(b)});L.append(c)});S.append(L)});app.append(S)});scrollTo(0,0)}
+    i.files.forEach(([l,f,name,p,z])=>{const b=el(`<button class="${l=='Answers'?'an':''}">${l}</button>`);b.onclick=()=>get(b,f,name,p,z);d.append(b)});L.append(c)});S.append(L)});app.append(S)});scrollTo(0,0)}
 function open(d){let key=false;app.innerHTML='';const v=el(`<div class="view"><button class="alt" id="bk">← Back</button><button id="go">Print</button>${d.nokey?'':'<label><input type="checkbox" id="ky">Show answers</label>'}</div>`);const f=fields(),st=el('<div class="stage"><div></div></div>');
  app.append(v,el(`<h2 style="color:var(--c);margin-bottom:12px">${d.unitName?d.unitName+' · ':''}${d.label}</h2>`));if(d.audio)app.append(el(`<audio controls preload="none" src="../${d.audio}"></audio>`));app.append(f,el('<p style="margin:12px 0"></p>'),st);
  const pr=$('#print');
