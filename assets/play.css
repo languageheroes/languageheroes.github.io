@@ -49,7 +49,7 @@ main{max-width:1180px;margin:auto;padding:0 14px 28px}main.game{padding-bottom:1
 .end{display:grid;justify-items:center;align-content:center;gap:16px;text-align:center;flex:1}.end h2{font-size:clamp(44px,min(13vw,12dvh),92px);color:#fff;-webkit-text-stroke:14px var(--main);paint-order:stroke fill}.end .nut{width:min(30vw,20dvh);filter:drop-shadow(0 12px 12px #0005);animation:pop .8s}.end .kids{display:flex;align-items:end;gap:10px}.end .kids img{height:min(28dvh,260px);animation:hop 1s infinite}.end .kids img:nth-child(2){animation-delay:.25s}.row{display:flex;gap:18px;justify-content:center;align-items:center;flex-wrap:wrap}
 .bit{position:fixed;top:-20px;width:15px;height:20px;border-radius:4px;pointer-events:none;z-index:99;animation:fall linear forwards}@keyframes fall{to{transform:translate(var(--x),110vh) rotate(900deg)}}
 .note{background:#fff;border-radius:18px;padding:8px 16px;font-size:16px;text-align:center}
-@media(prefers-reduced-motion:reduce){.end *,.kid.in,.hopper{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.end *,.kid.in,.kid.live,.kid.live.joy,.hopper{animation:none!important}}
 @media print{header,.bar,.pal,.draft,#bg,.row{display:none!important}.paint{border:0;box-shadow:none}.paint canvas{max-height:90vh}}
 @media(max-width:620px){.rec{width:92px;height:92px}.mic{gap:10px;flex-wrap:nowrap}.mic .xl{width:66px;height:66px}.note{font-size:14px;padding:6px 12px}.pal button{width:46px;height:46px}.tray button{width:72px;height:72px}.stone{width:29%}}@media(min-width:900px){.room~.tray{width:auto;max-width:100%}.tray button{width:70px;height:70px}}
 .picks{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;width:min(100%,calc((100dvh - 230px - var(--cut,0px))*4),1140px);margin:auto 0}@media(max-width:620px){.picks{grid-template-columns:1fr;width:min(100%,calc((100dvh - 250px - var(--cut,0px))/3*1.34))}}.picks .big img{aspect-ratio:4/3}.big img.whole,.scene>img.whole{object-fit:contain;padding:4%}.big.hint{border-color:var(--sun)}
@@ -159,3 +159,7 @@ main.two{display:flex}main.two .row{grid-column:auto}
 .picks.p4{grid-template-columns:1fr 1fr;gap:14px;width:min(100%,calc((100dvh - 250px - var(--cut,0px))*1.33),900px)}.picks.p4 .big,.picks.p4 .big:nth-child(3){grid-column:auto}.picks.p4 .big,.picks.p4 .big img{aspect-ratio:4/3}
 @media(max-height:520px) and (orientation:landscape){.picks.p4{grid-template-columns:repeat(4,1fr);width:min(100%,calc((100dvh - 110px)*5.2))}}
 @media(max-width:620px) and (orientation:portrait){.tiles.o4{display:grid;grid-template-columns:1fr 1fr;width:min(100%,380px)}.tiles.o4 .tile{padding:8px 6px}}
+/* the heroes move a little: whole figures only, feet on the ground; a soft sway when the picture opens, then still; a hop after a right answer */
+@keyframes sway{25%{rotate:-1.6deg}75%{rotate:1.6deg}}@keyframes joy{0%,45%,100%{translate:-50% -100%;scale:1}8%{translate:-50% -100%;scale:1.04 .95}25%{translate:-50% -108%;scale:.98 1.03}53%{translate:-50% -100%;scale:1.03 .97}72%{translate:-50% -104%;scale:1}}
+@media(prefers-reduced-motion:no-preference){.scene>.kid.live{animation:sway 3.2s ease-in-out 3}.kid.live.in{animation:rise .55s cubic-bezier(.3,1.6,.6,1)}.scene .kid.live.joy,.frame .kid.live.joy,.yes .kid.live.joy{animation:joy .95s ease-in-out calc(var(--i,0)*.12s)}}
+.dif .kid.live{animation:none!important}

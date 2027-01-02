@@ -95,3 +95,5 @@ main{padding-top:8px}.nuts{position:absolute;top:6px;left:50%;translate:-50%;z-i
 .turn>img{width:64px}.die{width:92px;height:92px}}
 .end .dance :is(img,svg){height:min(19vh,130px);width:auto;max-width:29vw;object-fit:contain}@media(max-height:520px){.end .dance :is(img,svg,.toy){height:84px!important}}
 .end .dance.cheer1 img{height:min(46vh,420px)!important;width:auto;max-width:86vw;object-fit:contain}@media(max-height:520px){.end .dance.cheer1 img{height:34vh!important}}
+/* after a right answer the chosen picture hops as a whole */
+@keyframes joy{0%,45%,100%{translate:0 0;scale:1}8%{scale:1.04 .95}25%{translate:0 -9%;scale:.98 1.03}53%{translate:0 0;scale:1.03 .97}72%{translate:0 -4%;scale:1}}.opt.yes .toy{animation:joy .95s ease-in-out}
