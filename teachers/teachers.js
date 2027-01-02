@@ -11,7 +11,7 @@ const SEC={sheets:['Worksheets','Worksheets for every unit. Print them for homew
  written:['Written exams','Two written exams a term, each in Group A and Group B: open-ended questions, 100 points, with answer key and points. The topics follow the Ministry’s 2026–2027 tables in Term 1; Term 2 is our plan.'],
  listening:['Listening exams','One practical exam for every unit, with the recording and the script. 100 points.'],
  speaking:['Speaking exams','Questions, role cards, a scoring guide and a class list for every unit. 100 points.']};
-const COVER={1:'covers/k1',2:'covers/k2',3:'kids/logo-3',4:'kids/logo-4',5:'covers/k5',6:'covers/k6',7:'covers/k7',8:'covers/k8'},pic=n=>`../assets/img/${COVER[n]}.webp`,gate=$('#gate');gate.remove();
+const COVER={1:'covers/k1',2:'covers/k2',3:'covers/k3',4:'covers/k4',5:'covers/k5',6:'covers/k6',7:'covers/k7',8:'covers/k8'},pic=n=>`../assets/img/${COVER[n]}.webp`,gate=$('#gate');gate.remove();
 $('#see',gate).onchange=e=>$('#pw',gate).type=e.target.checked?'text':'password';
 // every address (#1, #2 ...) starts locked: the key and the opened papers of the grade before are thrown away
 async function start(){const t=++turn;master=null;data={};got={};sec='sheets';$('#print').innerHTML='';app.innerHTML='';
